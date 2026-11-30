@@ -320,6 +320,48 @@ a {
   color: var(--ink-muted);
 }
 
+.mega-signature {
+  margin: 6px 0 2px;
+  padding: 12px 14px;
+  border-radius: var(--radius-sm);
+  background: var(--bg);
+  color: var(--ink);
+  border: 1px solid var(--border);
+}
+
+.mega-signature-eyebrow {
+  display: block;
+  margin-bottom: 4px;
+  font-size: 9.5px;
+  font-weight: 700;
+  letter-spacing: 0.14em;
+  color: var(--accent);
+}
+
+.mega-signature-quote {
+  margin: 0 0 10px;
+  font-family: var(--font-display);
+  font-size: 13.5px;
+  line-height: 1.38;
+  color: var(--ink);
+}
+
+.mega-pills {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 5px;
+}
+
+.mega-pills span {
+  padding: 3px 8px;
+  border-radius: 999px;
+  background: var(--surface);
+  border: 1px solid var(--border-strong);
+  font-size: 10.5px;
+  font-weight: 500;
+  color: var(--ink-soft);
+}
+
 .mega-card {
   position: relative;
   border-radius: var(--radius-sm);
@@ -488,10 +530,36 @@ a {
   margin-bottom: 42px;
 }
 
+.hero-actions .btn {
+  transition:
+    transform 0.22s cubic-bezier(0.22, 1, 0.36, 1),
+    box-shadow 0.22s ease,
+    background 0.2s ease,
+    border-color 0.2s ease,
+    color 0.2s ease;
+}
+
+.hero-actions .btn:hover {
+  transform: scale(0.96);
+}
+
+.hero-actions .btn:active {
+  transform: scale(0.93);
+}
+
+.hero-actions .btn-primary:hover {
+  box-shadow: 0 6px 18px rgba(0, 0, 0, 0.28);
+}
+
+.hero-actions .btn-ghost:hover {
+  background: rgba(255, 255, 255, 0.06);
+}
+
 .hero-meta {
-  display: grid;
-  grid-template-columns: repeat(3, minmax(0, 1fr));
-  gap: 20px;
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  gap: 16px 24px;
   margin: 0;
   padding-top: 24px;
   border-top: 1px solid rgba(255, 255, 255, 0.12);
@@ -508,6 +576,7 @@ a {
   font-size: 13.5px;
   font-weight: 600;
   color: #f6f4ef;
+  white-space: nowrap;
 }
 
 .hero-media {
@@ -1510,7 +1579,7 @@ a {
   }
 
   .hero-meta {
-    grid-template-columns: 1fr;
+    flex-direction: column;
     gap: 12px;
     padding-top: 20px;
   }
