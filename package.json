@@ -1,0 +1,13 @@
+{
+  "name": "black-chicken",
+  "version": "1.0.0",
+  "description": "Website pemesanan makanan Black Chicken",
+  "main": "src/server.js",
+  "scripts": {
+    "start": "node --env-file=.env src/server.js",
+    "dev": "node --watch --env-file=.env src/server.js"
+  },
+  "dependencies": {
+    "express": "^5.1.0"
+  }
+}

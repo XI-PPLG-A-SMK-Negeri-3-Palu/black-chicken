@@ -1,0 +1,260 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1520" height="1060" viewBox="0 0 1520 1060">
+  <defs>
+    <style>
+      .bg { fill: #FFFFFF; }
+      .section-title { font-family: 'Segoe UI', Arial, sans-serif; font-size: 15px; font-weight: 700; fill: #111827; }
+      .term { fill: #F3F4F6; stroke: #111827; stroke-width: 1.6; }
+      .term-text { font-family: 'Segoe UI', Arial, sans-serif; font-size: 13px; font-weight: 600; fill: #111827; text-anchor: middle; dominant-baseline: middle; }
+      .proc { fill: #FFFFFF; stroke: #1F2937; stroke-width: 1.4; rx: 4; ry: 4; }
+      .io { fill: #FAFAFA; stroke: #1F2937; stroke-width: 1.4; }
+      .dec { fill: #FFFFFF; stroke: #1F2937; stroke-width: 1.4; }
+      .db { fill: #F9FAFB; stroke: #374151; stroke-width: 1.4; }
+      .node-text { font-family: 'Segoe UI', Arial, sans-serif; font-size: 12.5px; font-weight: 500; fill: #111827; text-anchor: middle; dominant-baseline: middle; }
+      .node-text-sm { font-family: 'Segoe UI', Arial, sans-serif; font-size: 11.5px; font-weight: 400; fill: #4B5563; text-anchor: middle; dominant-baseline: middle; }
+      .db-text { font-family: 'Consolas', 'Segoe UI', monospace; font-size: 11.5px; font-weight: 600; fill: #1F2937; text-anchor: middle; dominant-baseline: middle; }
+      .arrow { fill: none; stroke: #374151; stroke-width: 1.35; marker-end: url(#arrowhead); }
+      .arrow-dashed { fill: none; stroke: #6B7280; stroke-width: 1.25; stroke-dasharray: 4,4; marker-end: url(#arrowhead-muted); }
+      .divider { stroke: #E5E7EB; stroke-width: 1.2; stroke-dasharray: 5,5; }
+      .branch-label { font-family: 'Segoe UI', Arial, sans-serif; font-size: 11.5px; font-weight: 600; fill: #374151; }
+      .legend-box { fill: #FFFFFF; stroke: #E5E7EB; stroke-width: 1.2; rx: 6; ry: 6; }
+      .legend-title { font-family: 'Segoe UI', Arial, sans-serif; font-size: 13px; font-weight: 700; fill: #111827; }
+      .legend-label { font-family: 'Segoe UI', Arial, sans-serif; font-size: 12px; font-weight: 600; fill: #111827; }
+      .legend-desc { font-family: 'Segoe UI', Arial, sans-serif; font-size: 11.5px; fill: #6B7280; }
+    </style>
+    <marker id="arrowhead" markerWidth="8" markerHeight="6" refX="7" refY="3" orient="auto">
+      <polygon points="0 0, 8 3, 0 6" fill="#374151" />
+    </marker>
+    <marker id="arrowhead-muted" markerWidth="7" markerHeight="5" refX="6" refY="2.5" orient="auto">
+      <polygon points="0 0, 7 2.5, 0 5" fill="#6B7280" />
+    </marker>
+  </defs>
+
+  <rect x="0" y="0" width="1520" height="1060" class="bg" />
+
+  <!-- Vertical Column Divider -->
+  <line x1="816" y1="32" x2="816" y2="1028" class="divider" />
+
+  <!-- ==================== LEFT COLUMN: PELANGGAN ==================== -->
+  <text x="40" y="46" class="section-title">1. Alur Pelanggan (index.html)</text>
+
+  <!-- L1: Mulai -->
+  <rect x="336" y="72" width="136" height="38" rx="19" class="term" />
+  <text x="404" y="91" class="term-text">Mulai</text>
+
+  <!-- L2: Buka website -->
+  <rect x="249" y="136" width="310" height="42" class="proc" />
+  <text x="404" y="157" class="node-text">Pelanggan membuka website Black Chicken</text>
+
+  <!-- L3: GET /api/menus -->
+  <rect x="229" y="204" width="350" height="50" class="proc" />
+  <text x="404" y="222" class="node-text">Frontend request GET /api/menus ke Node.js</text>
+  <text x="404" y="240" class="node-text-sm">Backend membaca menus.json &amp; kirim daftar menu</text>
+
+  <!-- DB: menus.json -->
+  <path d="M 642,212 L 642,248 A 48,9 0 0,0 738,248 L 738,212" class="db" />
+  <ellipse cx="690" cy="212" rx="48" ry="9" class="db" />
+  <text x="690" y="235" class="db-text">menus.json</text>
+  <line x1="579" y1="229" x2="640" y2="229" class="arrow-dashed" />
+
+  <!-- L4: Tampilkan menu -->
+  <rect x="249" y="280" width="310" height="42" class="proc" />
+  <text x="404" y="301" class="node-text">Tampilkan halaman utama &amp; katalog menu</text>
+
+  <!-- L5: Decision Filter -->
+  <polygon points="404,348 499,386 404,424 309,386" class="dec" />
+  <text x="404" y="386" class="node-text">Filter kategori?</text>
+
+  <!-- L5a: Filter branch (Ya) -->
+  <rect x="95" y="362" width="160" height="48" class="proc" />
+  <text x="175" y="380" class="node-text">Tampilkan menu</text>
+  <text x="175" y="397" class="node-text-sm">sesuai kategori</text>
+
+  <!-- L6: Tambah ke keranjang -->
+  <rect x="239" y="456" width="330" height="48" class="proc" />
+  <text x="404" y="474" class="node-text">Pilih menu &amp; tambah ke keranjang</text>
+  <text x="404" y="491" class="node-text-sm">Sistem menghitung total harga otomatis</text>
+
+  <!-- L7: Decision Tambah lagi -->
+  <polygon points="404,530 508,568 404,606 300,568" class="dec" />
+  <text x="404" y="561" class="node-text">Tambah / ubah</text>
+  <text x="404" y="577" class="node-text">menu lain?</text>
+
+  <!-- L8: Input Checkout (Parallelogram) -->
+  <polygon points="256,638 568,638 552,688 240,688" class="io" />
+  <text x="404" y="657" class="node-text">Input Form Checkout:</text>
+  <text x="404" y="674" class="node-text-sm">Nama, No. Meja / Alamat, Catatan</text>
+
+  <!-- L9: Decision Validasi -->
+  <polygon points="404,714 514,754 404,794 294,754" class="dec" />
+  <text x="404" y="747" class="node-text">Data valid &amp;</text>
+  <text x="404" y="763" class="node-text">keranjang terisi?</text>
+
+  <!-- L9a: Pesan Validasi (Tidak) -->
+  <rect x="582" y="730" width="166" height="48" class="proc" />
+  <text x="665" y="748" class="node-text">Tampilkan pesan</text>
+  <text x="665" y="765" class="node-text-sm">peringatan validasi</text>
+
+  <!-- L10: POST /api/orders -->
+  <rect x="229" y="826" width="350" height="50" class="proc" />
+  <text x="404" y="844" class="node-text">Frontend kirim POST /api/orders ke Node.js</text>
+  <text x="404" y="862" class="node-text-sm">Backend buat ID pesanan &amp; simpan ke orders.json</text>
+
+  <!-- DB: orders.json (Left) -->
+  <path d="M 642,834 L 642,870 A 48,9 0 0,0 738,870 L 738,834" class="db" />
+  <ellipse cx="690" cy="834" rx="48" ry="9" class="db" />
+  <text x="690" y="857" class="db-text">orders.json</text>
+  <line x1="579" y1="851" x2="640" y2="851" class="arrow-dashed" />
+
+  <!-- L11: Output Konfirmasi (Parallelogram) -->
+  <polygon points="248,904 576,904 560,948 232,948" class="io" />
+  <text x="404" y="926" class="node-text">Tampilkan konfirmasi &amp; ringkasan pesanan</text>
+
+  <!-- L12: Selesai -->
+  <rect x="336" y="978" width="136" height="38" rx="19" class="term" />
+  <text x="404" y="997" class="term-text">Selesai</text>
+
+  <!-- Left Arrows -->
+  <line x1="404" y1="110" x2="404" y2="134" class="arrow" />
+  <line x1="404" y1="178" x2="404" y2="202" class="arrow" />
+  <line x1="404" y1="254" x2="404" y2="278" class="arrow" />
+  <line x1="404" y1="322" x2="404" y2="346" class="arrow" />
+
+  <!-- Filter Ya / Tidak -->
+  <line x1="309" y1="386" x2="257" y2="386" class="arrow" />
+  <text x="278" y="378" class="branch-label">Ya</text>
+  <polyline points="175,410 175,480 237,480" class="arrow" />
+  <line x1="404" y1="424" x2="404" y2="454" class="arrow" />
+  <text x="414" y="442" class="branch-label">Tidak</text>
+
+  <!-- Keranjang -> Tambah lagi -->
+  <line x1="404" y1="504" x2="404" y2="528" class="arrow" />
+  <polyline points="300,568 54,568 54,301 247,301" class="arrow" />
+  <text x="266" y="560" class="branch-label">Ya</text>
+  <line x1="404" y1="606" x2="404" y2="636" class="arrow" />
+  <text x="414" y="624" class="branch-label">Tidak</text>
+
+  <!-- Checkout -> Validasi -->
+  <line x1="404" y1="688" x2="404" y2="712" class="arrow" />
+  <line x1="514" y1="754" x2="580" y2="754" class="arrow" />
+  <text x="530" y="746" class="branch-label">Tidak</text>
+  <polyline points="665,730 665,663 563,663" class="arrow" />
+
+  <!-- Validasi Ya -> POST -> Konfirmasi -> Selesai -->
+  <line x1="404" y1="794" x2="404" y2="824" class="arrow" />
+  <text x="414" y="812" class="branch-label">Ya</text>
+  <line x1="404" y1="876" x2="404" y2="902" class="arrow" />
+  <line x1="404" y1="948" x2="404" y2="976" class="arrow" />
+
+  <!-- ==================== RIGHT COLUMN: ADMIN ==================== -->
+  <text x="854" y="46" class="section-title">2. Alur Admin / Dapur (admin.html)</text>
+
+  <!-- R1: Mulai -->
+  <rect x="1102" y="72" width="136" height="38" rx="19" class="term" />
+  <text x="1170" y="91" class="term-text">Mulai</text>
+
+  <!-- R2: Buka admin -->
+  <rect x="1015" y="136" width="310" height="42" class="proc" />
+  <text x="1170" y="157" class="node-text">Admin membuka halaman /admin.html</text>
+
+  <!-- R3: GET /api/orders -->
+  <rect x="1005" y="204" width="330" height="50" class="proc" />
+  <text x="1170" y="222" class="node-text">Frontend request GET /api/orders ke Node.js</text>
+  <text x="1170" y="240" class="node-text-sm">Backend membaca data dari orders.json</text>
+
+  <!-- DB: orders.json (Right top) -->
+  <path d="M 1390,212 L 1390,248 A 48,9 0 0,0 1486,248 L 1486,212" class="db" />
+  <ellipse cx="1438" cy="212" rx="48" ry="9" class="db" />
+  <text x="1438" y="235" class="db-text">orders.json</text>
+  <line x1="1335" y1="229" x2="1388" y2="229" class="arrow-dashed" />
+
+  <!-- R4: Tampilkan daftar pesanan (Parallelogram) -->
+  <polygon points="1024,280 1332,280 1316,324 1008,324" class="io" />
+  <text x="1170" y="302" class="node-text">Tampilkan daftar pesanan &amp; statusnya</text>
+
+  <!-- R5: Decision Ada pesanan -->
+  <polygon points="1170,350 1280,390 1170,430 1060,390" class="dec" />
+  <text x="1170" y="383" class="node-text">Ada pesanan yang</text>
+  <text x="1170" y="399" class="node-text">perlu diproses?</text>
+
+  <!-- R5a: Tunggu / Refresh (Tidak) -->
+  <rect x="854" y="366" width="150" height="48" class="proc" />
+  <text x="929" y="384" class="node-text">Tunggu / refresh</text>
+  <text x="929" y="401" class="node-text-sm">daftar pesanan</text>
+
+  <!-- R6: Ubah status -->
+  <rect x="1005" y="462" width="330" height="50" class="proc" />
+  <text x="1170" y="480" class="node-text">Admin ubah status pesanan</text>
+  <text x="1170" y="498" class="node-text-sm">(Menunggu → Diproses → Selesai)</text>
+
+  <!-- R7: PATCH /api/orders/:id -->
+  <rect x="1005" y="538" width="330" height="50" class="proc" />
+  <text x="1170" y="556" class="node-text">Kirim PATCH /api/orders/:id ke Node.js</text>
+  <text x="1170" y="574" class="node-text-sm">Backend perbarui status di orders.json</text>
+
+  <!-- DB: orders.json (Right bottom) -->
+  <path d="M 1390,546 L 1390,582 A 48,9 0 0,0 1486,582 L 1486,546" class="db" />
+  <ellipse cx="1438" cy="546" rx="48" ry="9" class="db" />
+  <text x="1438" y="569" class="db-text">orders.json</text>
+  <line x1="1335" y1="563" x2="1388" y2="563" class="arrow-dashed" />
+
+  <!-- R8: Output status diperbarui (Parallelogram) -->
+  <polygon points="1024,614 1332,614 1316,658 1008,658" class="io" />
+  <text x="1170" y="636" class="node-text">Tampilan status pesanan diperbarui</text>
+
+  <!-- R9: Selesai -->
+  <rect x="1102" y="688" width="136" height="38" rx="19" class="term" />
+  <text x="1170" y="707" class="term-text">Selesai</text>
+
+  <!-- Right Arrows -->
+  <line x1="1170" y1="110" x2="1170" y2="134" class="arrow" />
+  <line x1="1170" y1="178" x2="1170" y2="202" class="arrow" />
+  <line x1="1170" y1="254" x2="1170" y2="278" class="arrow" />
+  <line x1="1170" y1="324" x2="1170" y2="348" class="arrow" />
+
+  <!-- Ada pesanan? Tidak / Ya -->
+  <line x1="1060" y1="390" x2="1006" y2="390" class="arrow" />
+  <text x="1016" y="382" class="branch-label">Tidak</text>
+  <polyline points="929,366 929,229 1003,229" class="arrow" />
+
+  <line x1="1170" y1="430" x2="1170" y2="460" class="arrow" />
+  <text x="1180" y="448" class="branch-label">Ya</text>
+  <line x1="1170" y1="512" x2="1170" y2="536" class="arrow" />
+  <line x1="1170" y1="588" x2="1170" y2="612" class="arrow" />
+  <line x1="1170" y1="658" x2="1170" y2="686" class="arrow" />
+
+  <!-- ==================== LEGEND BOX ==================== -->
+  <rect x="854" y="780" width="632" height="236" class="legend-box" />
+  <text x="880" y="810" class="legend-title">Keterangan Simbol</text>
+  <line x1="880" y1="822" x2="1460" y2="822" stroke="#E5E7EB" stroke-width="1" />
+
+  <!-- Legend 1: Terminator -->
+  <rect x="882" y="842" width="72" height="24" rx="12" class="term" />
+  <text x="970" y="852" class="legend-label">Terminator</text>
+  <text x="970" y="867" class="legend-desc">Mulai atau selesai alur</text>
+
+  <!-- Legend 2: Proses -->
+  <rect x="882" y="892" width="72" height="26" class="proc" />
+  <text x="970" y="902" class="legend-label">Proses</text>
+  <text x="970" y="917" class="legend-desc">Aksi sistem, UI, atau backend</text>
+
+  <!-- Legend 3: Keputusan -->
+  <polygon points="918,940 954,957 918,974 882,957" class="dec" />
+  <text x="970" y="954" class="legend-label">Keputusan</text>
+  <text x="970" y="969" class="legend-desc">Percabangan Ya / Tidak</text>
+
+  <!-- Legend 4: Input / Output -->
+  <polygon points="1194,842 1266,842 1256,868 1184,868" class="io" />
+  <text x="1282" y="852" class="legend-label">Input / Output</text>
+  <text x="1282" y="867" class="legend-desc">Form input atau hasil tampilan</text>
+
+  <!-- Legend 5: Penyimpanan Data -->
+  <path d="M 1194,894 L 1194,918 A 32,6 0 0,0 1258,918 L 1258,894" class="db" />
+  <ellipse cx="1226" cy="894" rx="32" ry="6" class="db" />
+  <text x="1282" y="902" class="legend-label">Penyimpanan Data</text>
+  <text x="1282" y="917" class="legend-desc">File JSON lokal di server</text>
+
+  <!-- Legend 6: Garis Putus -->
+  <line x1="1190" y1="957" x2="1260" y2="957" class="arrow-dashed" />
+  <text x="1282" y="954" class="legend-label">Akses Data</text>
+  <text x="1282" y="969" class="legend-desc">Baca / tulis file JSON</text>
+</svg>
