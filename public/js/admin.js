@@ -1,7 +1,7 @@
-const ADMIN_KEY_STORAGE = 'black_chicken_admin_key';
+const ADMIN_TOKEN_STORAGE = 'black_chicken_admin_token';
 
 const adminState = {
-  adminKey: sessionStorage.getItem(ADMIN_KEY_STORAGE) || '',
+  token: sessionStorage.getItem(ADMIN_TOKEN_STORAGE) || '',
   orders: [],
   activeStatus: 'Semua'
 };
@@ -10,7 +10,8 @@ const els = {
   authSection: document.getElementById('authSection'),
   dashboardSection: document.getElementById('dashboardSection'),
   adminLoginForm: document.getElementById('adminLoginForm'),
-  adminPinInput: document.getElementById('adminPinInput'),
+  adminUserInput: document.getElementById('adminUserInput'),
+  adminPassInput: document.getElementById('adminPassInput'),
   authError: document.getElementById('authError'),
   loginSubmitBtn: document.getElementById('loginSubmitBtn'),
   logoutBtn: document.getElementById('logoutBtn'),
@@ -71,9 +72,12 @@ function clearAuthError() {
   els.authError.classList.add('hidden');
 }
 
-function resolveAdminError(status) {
+function resolveAdminError(status, serverMessage) {
+  if (status === 400) {
+    return '400 · DATA TIDAK VALID — ' + (serverMessage || 'Periksa kembali input Anda.');
+  }
   if (status === 401 || status === 403) {
-    return '401 · AKSES DITOLAK — PIN admin tidak sesuai.';
+    return '401 · AKSES DITOLAK — ' + (serverMessage || 'Username atau password tidak sesuai.');
   }
   if (status === 404) {
     return '404 · TIDAK DITEMUKAN — Endpoint admin belum tersedia.';
@@ -81,8 +85,11 @@ function resolveAdminError(status) {
   if (status === 408) {
     return '408 · WAKTU HABIS — Server tidak merespons tepat waktu.';
   }
+  if (status === 429) {
+    return '429 · TERLALU BANYAK PERCOBAAN — ' + (serverMessage || 'Coba lagi beberapa menit lagi.');
+  }
   if (status >= 500) {
-    return status + ' · GANGGUAN SERVER — Terjadi kendala pada server.';
+    return status + ' · GANGGUAN SERVER — ' + (serverMessage || 'Terjadi kendala pada server.');
   }
   return '503 · LAYANAN BELUM TERHUBUNG — Server belum aktif atau koneksi terputus.';
 }
@@ -113,7 +120,7 @@ function showLogin() {
   els.dashboardSection.classList.add('hidden');
   els.logoutBtn.classList.add('hidden');
   els.authSection.classList.remove('hidden');
-  els.adminPinInput.value = '';
+  els.adminPassInput.value = '';
   revealAdminElements();
 }
 
@@ -195,13 +202,14 @@ function renderOrders() {
     .join('');
 }
 
-async function loadOrders(pinKey) {
+async function loadOrders(token) {
   const response = await fetch('/api/orders', {
-    headers: { 'x-admin-key': pinKey }
+    headers: { Authorization: 'Bearer ' + token }
   });
 
   if (!response.ok) {
-    const err = new Error('HTTP_ERROR');
+    const errData = await response.json().catch(() => ({}));
+    const err = new Error(errData.message || '');
     err.status = response.status;
     throw err;
   }
@@ -215,9 +223,11 @@ async function handleLogin(event) {
   event.preventDefault();
   clearAuthError();
 
-  const pin = els.adminPinInput.value.trim();
-  if (!pin) {
-    showAuthError('PIN admin wajib diisi.');
+  const username = els.adminUserInput.value.trim();
+  const password = els.adminPassInput.value;
+
+  if (!username || !password) {
+    showAuthError('Username dan password wajib diisi.');
     return;
   }
 
@@ -225,12 +235,26 @@ async function handleLogin(event) {
   els.loginSubmitBtn.textContent = 'Memeriksa...';
 
   try {
-    await loadOrders(pin);
-    adminState.adminKey = pin;
-    sessionStorage.setItem(ADMIN_KEY_STORAGE, pin);
+    const response = await fetch('/api/admin/login', {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify({ username, password })
+    });
+
+    if (!response.ok) {
+      const errData = await response.json().catch(() => ({}));
+      const err = new Error(errData.message || '');
+      err.status = response.status;
+      throw err;
+    }
+
+    const session = await response.json();
+    adminState.token = session.token;
+    sessionStorage.setItem(ADMIN_TOKEN_STORAGE, session.token);
+    await loadOrders(session.token);
     showDashboard();
   } catch (error) {
-    showAuthError(resolveAdminError(error.status || 503));
+    showAuthError(resolveAdminError(error.status || 503, error.message));
   } finally {
     els.loginSubmitBtn.disabled = false;
     els.loginSubmitBtn.textContent = 'Buka Dashboard';
@@ -244,36 +268,45 @@ async function updateOrderStatus(orderId, nextStatus, triggerBtn) {
       method: 'PATCH',
       headers: {
         'Content-Type': 'application/json',
-        'x-admin-key': adminState.adminKey
+        Authorization: 'Bearer ' + adminState.token
       },
       body: JSON.stringify({ status: nextStatus })
     });
 
     if (response.status === 401 || response.status === 403) {
-      logoutAdmin();
-      showAuthError(resolveAdminError(response.status));
+      await logoutAdmin();
+      showAuthError(resolveAdminError(response.status, 'Sesi berakhir. Silakan login kembali.'));
       return;
     }
 
     if (!response.ok) {
-      const err = new Error('HTTP_ERROR');
+      const errData = await response.json().catch(() => ({}));
+      const err = new Error(errData.message || '');
       err.status = response.status;
       throw err;
     }
 
-    await loadOrders(adminState.adminKey);
+    await loadOrders(adminState.token);
     showToast('Status pesanan diubah menjadi ' + nextStatus);
   } catch (error) {
-    showToast(resolveAdminError(error.status || 503));
+    showToast(resolveAdminError(error.status || 503, error.message));
     triggerBtn.disabled = false;
   }
 }
 
-function logoutAdmin() {
-  adminState.adminKey = '';
+async function logoutAdmin() {
+  const token = adminState.token;
+  adminState.token = '';
   adminState.orders = [];
-  sessionStorage.removeItem(ADMIN_KEY_STORAGE);
+  sessionStorage.removeItem(ADMIN_TOKEN_STORAGE);
   showLogin();
+
+  if (token) {
+    fetch('/api/admin/logout', {
+      method: 'POST',
+      headers: { Authorization: 'Bearer ' + token }
+    }).catch(() => {});
+  }
 }
 
 els.adminLoginForm.addEventListener('submit', handleLogin);
@@ -282,10 +315,15 @@ els.logoutBtn.addEventListener('click', logoutAdmin);
 els.refreshOrdersBtn.addEventListener('click', async () => {
   els.refreshOrdersBtn.disabled = true;
   try {
-    await loadOrders(adminState.adminKey);
+    await loadOrders(adminState.token);
     showToast('Daftar pesanan diperbarui');
-  } catch {
-    showToast('Gagal memuat ulang pesanan');
+  } catch (error) {
+    if (error.status === 401 || error.status === 403) {
+      await logoutAdmin();
+      showAuthError(resolveAdminError(error.status, error.message));
+    } else {
+      showToast(resolveAdminError(error.status || 503, error.message));
+    }
   } finally {
     els.refreshOrdersBtn.disabled = false;
   }
@@ -313,8 +351,8 @@ els.ordersList.addEventListener('click', (event) => {
 
 revealAdminElements();
 
-if (adminState.adminKey) {
-  loadOrders(adminState.adminKey)
+if (adminState.token) {
+  loadOrders(adminState.token)
     .then(() => {
       showDashboard();
     })

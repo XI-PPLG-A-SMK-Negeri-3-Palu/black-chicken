@@ -1,63 +1,9 @@
-const USE_PREVIEW_FALLBACK = true;
-
-const DEFAULT_MENUS = [
-  {
-    id: 'bc-01',
-    name: 'Black Pepper Crispy Chicken',
-    category: 'Makanan',
-    price: 32000,
-    description: 'Ayam goreng renyah berbalut saus lada hitam khas dapur kami, disajikan dengan nasi hangat.',
-    image: 'images/black-pepper.jpg'
-  },
-  {
-    id: 'bc-02',
-    name: 'Charcoal Smoked Chicken',
-    category: 'Makanan',
-    price: 38000,
-    description: 'Ayam panggang asap bumbu rempah gelap dengan tekstur lembut dan aroma panggangan khas.',
-    image: 'images/smoked-chicken.jpg'
-  },
-  {
-    id: 'bc-03',
-    name: 'Spicy Honey Glaze Wings',
-    category: 'Makanan',
-    price: 29000,
-    description: 'Enam potong sayap ayam renyah berlapis saus madu pedas manis dan taburan wijen panggang.',
-    image: 'images/honey-wings.jpg'
-  },
-  {
-    id: 'bc-04',
-    name: 'Crispy Chicken Rice Bowl',
-    category: 'Makanan',
-    price: 27000,
-    description: 'Potongan ayam krispi di atas nasi pulen dengan telur setengah matang dan daun bawang segar.',
-    image: 'images/rice-bowl.jpg'
-  },
-  {
-    id: 'bc-05',
-    name: 'Iced Lemon Black Tea',
-    category: 'Minuman',
-    price: 12000,
-    description: 'Teh hitam seduh dingin dengan perasan jeruk lemon segar untuk menyeimbangkan rasa gurih.',
-    image: 'images/lemon-tea.jpg'
-  },
-  {
-    id: 'bc-06',
-    name: 'Cold Brew Coffee Milk',
-    category: 'Minuman',
-    price: 18000,
-    description: 'Kopi seduh dingin dipadukan susu segar dan sentuhan gula aren alami.',
-    image: 'images/cold-brew.jpg'
-  }
-];
-
 const CART_STORAGE_KEY = 'black_chicken_cart';
 
 const state = {
   menus: [],
   activeCategory: 'Semua',
-  cart: loadCart(),
-  isOfflinePreview: false
+  cart: loadCart()
 };
 
 const elements = {
@@ -381,6 +327,20 @@ function resolveApiError(status) {
       message: 'Server tidak merespons tepat waktu. Silakan coba lagi.'
     };
   }
+  if (status === 413) {
+    return {
+      code: '413 · DATA TERLALU BESAR',
+      title: 'Payload melebihi batas',
+      message: 'Ringkas catatan atau jumlah item lalu coba kembali.'
+    };
+  }
+  if (status === 429) {
+    return {
+      code: '429 · TERLALU BANYAK PERMINTAAN',
+      title: 'Mohon tunggu sebentar',
+      message: 'Permintaan terlalu sering. Silakan coba lagi beberapa menit lagi.'
+    };
+  }
   if (status >= 500) {
     return {
       code: status + ' · GANGGUAN SERVER',
@@ -423,7 +383,6 @@ async function fetchMenus() {
     const data = await response.json();
     if (Array.isArray(data) && data.length > 0) {
       state.menus = data;
-      state.isOfflinePreview = false;
       elements.menuNotice.classList.add('hidden');
       renderMenus();
       renderCart();
@@ -433,18 +392,9 @@ async function fetchMenus() {
     emptyError.status = 404;
     throw emptyError;
   } catch (error) {
-    if (USE_PREVIEW_FALLBACK) {
-      state.menus = DEFAULT_MENUS;
-      state.isOfflinePreview = true;
-      elements.menuNotice.classList.add('hidden');
-      renderMenus();
-      renderCart();
-    } else {
-      state.menus = [];
-      state.isOfflinePreview = true;
-      renderServiceError(resolveApiError(error.status || 503));
-      renderCart();
-    }
+    state.menus = [];
+    renderServiceError(resolveApiError(error.status || 503));
+    renderCart();
   }
 }
 

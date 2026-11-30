@@ -32,11 +32,15 @@
       <div class="auth-card" data-reveal>
         <p class="eyebrow eyebrow-dark">AKSES DAPUR</p>
         <h1>Masuk Admin</h1>
-        <p class="auth-desc">Masukkan PIN admin untuk mengakses daftar pesanan dan memperbarui status dapur.</p>
+        <p class="auth-desc">Masukkan username dan password admin untuk mengakses daftar pesanan dapur.</p>
         <form id="adminLoginForm" novalidate>
           <div class="field">
-            <label for="adminPinInput">PIN Admin</label>
-            <input type="password" id="adminPinInput" placeholder="Masukkan PIN admin" autocomplete="current-password" required />
+            <label for="adminUserInput">Username</label>
+            <input type="text" id="adminUserInput" placeholder="Masukkan username" autocomplete="username" required />
+          </div>
+          <div class="field">
+            <label for="adminPassInput">Password</label>
+            <input type="password" id="adminPassInput" placeholder="Masukkan password" autocomplete="current-password" required />
           </div>
           <p class="form-error hidden" id="authError" role="alert"></p>
           <button type="submit" class="btn btn-primary btn-full" id="loginSubmitBtn">Buka Dashboard</button>

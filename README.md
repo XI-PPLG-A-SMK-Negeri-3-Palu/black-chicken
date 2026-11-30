@@ -46,7 +46,7 @@ Pastikan **Node.js v20+** sudah terpasang.
    ```bash
    npm install
    ```
-3. Salin file `.env.example` menjadi `.env`, lalu isi `ADMIN_KEY`:
+3. Salin file `.env.example` menjadi `.env`, lalu isi `ADMIN_USERNAME` dan `ADMIN_PASSWORD`:
    ```bash
    cp .env.example .env
    ```
@@ -63,9 +63,11 @@ Pastikan **Node.js v20+** sudah terpasang.
 | Method | Endpoint | Akses | Deskripsi |
 | :--- | :--- | :--- | :--- |
 | `GET` | `/api/menus` | Publik | Mengambil daftar menu |
-| `POST` | `/api/orders` | Publik | Mengirim pesanan baru |
-| `GET` | `/api/orders` | Admin (`x-admin-key`) | Mengambil daftar pesanan masuk |
-| `PATCH` | `/api/orders/:id` | Admin (`x-admin-key`) | Mengubah status pesanan (`Menunggu`, `Diproses`, `Selesai`) |
+| `POST` | `/api/orders` | Publik (rate-limited) | Mengirim pesanan baru |
+| `POST` | `/api/admin/login` | Publik (anti brute-force) | Login admin (`username`, `password`) → token sesi |
+| `POST` | `/api/admin/logout` | Admin (`Bearer token`) | Mengakhiri sesi admin |
+| `GET` | `/api/orders` | Admin (`Bearer token`) | Mengambil daftar pesanan masuk |
+| `PATCH` | `/api/orders/:id` | Admin (`Bearer token`) | Mengubah status pesanan (`Menunggu`, `Diproses`, `Selesai`) |
 
 ## Pembagian Tugas Tim (4 Orang)
 1. **Anggota 1**: Setup repo GitHub, `src/server.js`, `src/middleware/adminAuth.js`, `src/routes/orderRoutes.js`, review PR.
