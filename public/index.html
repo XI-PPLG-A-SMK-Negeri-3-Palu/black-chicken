@@ -1,0 +1,321 @@
+<!doctype html>
+<html lang="id">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Black Chicken — Artisan Crispy &amp; Smoked Chicken</title>
+  <link rel="icon" type="image/svg+xml" href="images/logo.svg" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,500;9..144,600&family=Parisienne&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="css/style.css" />
+</head>
+<body>
+  <header class="site-header">
+    <div class="container header-inner">
+      <a href="#top" class="brand">
+        <img src="images/logo.svg" alt="Logo Black Chicken" class="brand-logo" />
+        <span class="brand-wordmark">
+          <span class="brand-black">BLACK</span>
+          <span class="brand-script">chicken</span>
+        </span>
+      </a>
+
+      <nav class="site-nav" aria-label="Navigasi Utama">
+        <div class="nav-item has-mega">
+          <a href="#menu" class="nav-link">Menu</a>
+          <div class="mega-panel mega-menu">
+            <div class="mega-col">
+              <p class="mega-heading">KATEGORI</p>
+              <a href="#menu" class="mega-link" data-nav-category="Semua">Semua Menu</a>
+              <a href="#menu" class="mega-link" data-nav-category="Makanan">Makanan Utama</a>
+              <a href="#menu" class="mega-link" data-nav-category="Minuman">Minuman Dingin</a>
+            </div>
+            <a href="#menu" class="mega-card" data-nav-category="Makanan">
+              <img src="images/black-pepper.jpg" alt="Black Pepper Crispy Chicken" />
+              <span class="mega-card-caption">Black Pepper Crispy</span>
+            </a>
+          </div>
+        </div>
+
+        <div class="nav-item has-mega">
+          <a href="#menu" class="nav-link">Layanan</a>
+          <div class="mega-panel mega-simple">
+            <p class="mega-heading">LAYANAN DAPUR</p>
+            <a href="#menu" class="mega-feature">
+              <strong>Makan di Tempat</strong>
+              <span>Pesan langsung dari meja tanpa antre</span>
+            </a>
+            <a href="#menu" class="mega-feature">
+              <strong>Pesan Antar</strong>
+              <span>Dikemas rapat dan diantar dalam keadaan hangat</span>
+            </a>
+            <div class="mega-divider"></div>
+            <p class="mega-meta-line">Buka setiap hari &middot; 10.00 — 22.00 WITA</p>
+          </div>
+        </div>
+
+        <div class="nav-item has-mega">
+          <a href="#tentang" class="nav-link">Tentang</a>
+          <div class="mega-panel mega-simple">
+            <p class="mega-heading">BLACK CHICKEN</p>
+            <a href="#tentang" class="mega-feature">
+              <strong>Cerita &amp; Filosofi Dapur</strong>
+              <span>Marinasi 12 jam dan racikan lada hitam asli</span>
+            </a>
+            <a href="admin.html" class="mega-feature">
+              <strong>Panel Admin Dapur</strong>
+              <span>Akses khusus staf untuk memproses pesanan</span>
+            </a>
+          </div>
+        </div>
+      </nav>
+
+      <button type="button" class="cart-trigger" id="openCartBtn" aria-label="Buka keranjang pesanan">
+        <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <path d="M6 6h15l-1.5 9h-12z"></path>
+          <path d="M6 6L5 3H2"></path>
+          <circle cx="9.5" cy="20" r="1.2"></circle>
+          <circle cx="17.5" cy="20" r="1.2"></circle>
+        </svg>
+        <span>Keranjang</span>
+        <span class="cart-badge" id="cartCount">0</span>
+      </button>
+    </div>
+  </header>
+
+  <main id="top">
+    <section class="hero">
+      <div class="container hero-grid">
+        <div class="hero-copy" data-reveal>
+          <p class="eyebrow">DAPUR AYAM KRISPI &amp; ASAP</p>
+          <h1>Renyah di luar, rempah hitam meresap sampai ke dalam.</h1>
+          <p class="hero-desc">
+            Dimasak segar saat dipesan dengan racikan lada hitam, bumbu asap pilihan, dan bahan berkualitas setiap hari.
+          </p>
+          <div class="hero-actions">
+            <a href="#menu" class="btn btn-primary">Pesan Sekarang</a>
+            <a href="#tentang" class="btn btn-ghost">Kenali Dapur Kami</a>
+          </div>
+          <dl class="hero-meta">
+            <div>
+              <dt>Jam Operasional</dt>
+              <dd>10.00 — 22.00 WITA</dd>
+            </div>
+            <div>
+              <dt>Estimasi Saji</dt>
+              <dd>10 — 15 Menit</dd>
+            </div>
+            <div>
+              <dt>Layanan</dt>
+              <dd>Makan di Tempat &amp; Antar</dd>
+            </div>
+          </dl>
+        </div>
+        <div class="hero-media" data-reveal data-delay="120">
+          <img src="images/hero.jpg" alt="Hidangan andalan Black Chicken dengan saus lada hitam" />
+        </div>
+      </div>
+    </section>
+
+    <section class="menu-section" id="menu">
+      <div class="container">
+        <div class="section-head" data-reveal>
+          <div>
+            <p class="eyebrow eyebrow-dark">DAFTAR MENU</p>
+            <h2>Pilihan dari dapur kami</h2>
+          </div>
+          <div class="filter-group" id="categoryFilters" role="tablist" aria-label="Filter kategori menu">
+            <button type="button" class="filter-btn active" data-category="Semua" role="tab" aria-selected="true">Semua</button>
+            <button type="button" class="filter-btn" data-category="Makanan" role="tab" aria-selected="false">Makanan</button>
+            <button type="button" class="filter-btn" data-category="Minuman" role="tab" aria-selected="false">Minuman</button>
+          </div>
+        </div>
+
+        <p class="status-note hidden" id="menuNotice" role="status"></p>
+
+        <div class="menu-grid" id="menuGrid" aria-live="polite"></div>
+      </div>
+    </section>
+
+    <section class="about-section" id="tentang">
+      <div class="container">
+        <div class="about-grid">
+          <div class="about-lead" data-reveal>
+            <p class="eyebrow eyebrow-dark">TENTANG BLACK CHICKEN</p>
+            <h2>Sederhana di menu, serius di rasa.</h2>
+            <p class="about-story">
+              Black Chicken lahir dari satu prinsip sederhana: lebih baik menyempurnakan enam hidangan terbaik daripada menyajikan puluhan menu yang biasa saja. Setiap potong ayam dimarinasi selama 12 jam dengan lada hitam tumbuk kasar, bawang putih panggang, dan rempah asap pilihan.
+            </p>
+            <p class="about-story">
+              Di dapur kami, tidak ada ayam yang digoreng jauh sebelumnya lalu dipanaskan ulang. Begitu pesanan masuk dari halaman ini, dapur langsung mengolahnya agar tekstur luar tetap renyah dan daging di dalam tetap lembut saat tiba di meja atau alamat Anda.
+            </p>
+            <dl class="about-metrics">
+              <div>
+                <dt>12 Jam</dt>
+                <dd>Proses marinasi rempah</dd>
+              </div>
+              <div>
+                <dt>6 Menu</dt>
+                <dd>Kurasi andalan dapur</dd>
+              </div>
+              <div>
+                <dt>100%</dt>
+                <dd>Dimasak saat dipesan</dd>
+              </div>
+            </dl>
+          </div>
+          <div class="pillars">
+            <article class="pillar-item" data-reveal data-delay="60">
+              <span class="pillar-num">01</span>
+              <h3>Dimasak Saat Dipesan</h3>
+              <p>Setiap porsi digoreng dan diasap segar begitu pesanan masuk agar kerenyahan dan suhunya terjaga.</p>
+            </article>
+            <article class="pillar-item" data-reveal data-delay="120">
+              <span class="pillar-num">02</span>
+              <h3>Bumbu Rempah Asli</h3>
+              <p>Menggunakan lada hitam tumbuk kasar, arang kayu pilihan, dan madu murni tanpa pengawet tambahan.</p>
+            </article>
+            <article class="pillar-item" data-reveal data-delay="180">
+              <span class="pillar-num">03</span>
+              <h3>Pemesanan Langsung</h3>
+              <p>Pilih menu, tulis nomor meja atau alamat, dan pesanan langsung terhubung ke layar dapur kami.</p>
+            </article>
+            <article class="pillar-item" data-reveal data-delay="240">
+              <span class="pillar-num">04</span>
+              <h3>Kemasan Hangat &amp; Rapi</h3>
+              <p>Dirancang dengan ventilasi khusus agar uap tidak membuat kulit ayam lembek selama pengantaran.</p>
+            </article>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container">
+      <div class="footer-top">
+        <div class="footer-intro">
+          <a href="#top" class="brand">
+            <img src="images/logo.svg" alt="Logo Black Chicken" class="brand-logo" />
+            <span class="brand-wordmark">
+              <span class="brand-black">BLACK</span>
+              <span class="brand-script">chicken</span>
+            </span>
+          </a>
+          <p class="footer-tagline">
+            Dapur ayam krispi lada hitam dan ayam asap modern. Dimasak segar setiap pesanan.
+          </p>
+          <p class="footer-hours">Buka setiap hari &middot; 10.00 — 22.00 WITA</p>
+        </div>
+
+        <div class="footer-columns">
+          <div class="footer-col">
+            <h4>Menu</h4>
+            <a href="#menu" data-nav-category="Semua">Semua Menu</a>
+            <a href="#menu" data-nav-category="Makanan">Makanan</a>
+            <a href="#menu" data-nav-category="Minuman">Minuman</a>
+          </div>
+          <div class="footer-col">
+            <h4>Layanan</h4>
+            <a href="#menu">Makan di Tempat</a>
+            <a href="#menu">Pesan Antar</a>
+            <a href="#tentang">Estimasi Saji</a>
+          </div>
+          <div class="footer-col">
+            <h4>Dapur</h4>
+            <a href="#tentang">Tentang Kami</a>
+            <a href="#tentang">Racikan Rempah</a>
+            <a href="admin.html">Halaman Admin</a>
+          </div>
+        </div>
+      </div>
+
+      <div class="footer-meta-bar">
+        <span>&copy; 2026 Black Chicken</span>
+        <span>Proyek Pemrograman &amp; Mapel Pilihan</span>
+      </div>
+    </div>
+
+    <div class="footer-giant-wrap" aria-hidden="true">
+      <div class="footer-giant-wordmark">
+        <span class="giant-black">BLACK</span>
+        <span class="giant-script">chicken</span>
+      </div>
+    </div>
+  </footer>
+
+  <div class="drawer-backdrop hidden" id="cartBackdrop"></div>
+  <aside class="cart-drawer" id="cartDrawer" aria-hidden="true" aria-label="Keranjang Pesanan">
+    <div class="drawer-head">
+      <div>
+        <h2>Keranjang Pesanan</h2>
+        <p class="drawer-sub" id="cartSubtitle">Belum ada menu dipilih</p>
+      </div>
+      <button type="button" class="icon-btn" id="closeCartBtn" aria-label="Tutup keranjang">
+        <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round">
+          <path d="M18 6L6 18M6 6l12 12"></path>
+        </svg>
+      </button>
+    </div>
+
+    <div class="drawer-body">
+      <div class="cart-items" id="cartItems"></div>
+
+      <form class="checkout-form" id="checkoutForm" novalidate>
+        <h3>Detail Pemesan</h3>
+        <div class="field">
+          <label for="customerName">Nama Pemesan</label>
+          <input type="text" id="customerName" name="customerName" placeholder="Contoh: Raka Pratama" required />
+        </div>
+        <div class="field">
+          <label for="customerLocation">Nomor Meja / Alamat</label>
+          <input type="text" id="customerLocation" name="customerLocation" placeholder="Contoh: Meja 04 atau Jl. Sudirman No. 12" required />
+        </div>
+        <div class="field">
+          <label for="customerNote">Catatan <span>(opsional)</span></label>
+          <textarea id="customerNote" name="customerNote" rows="2" placeholder="Contoh: Sambal dipisah, es sedikit"></textarea>
+        </div>
+        <p class="form-error hidden" id="checkoutError" role="alert"></p>
+      </form>
+    </div>
+
+    <div class="drawer-foot">
+      <div class="summary-row">
+        <span>Total Pembayaran</span>
+        <strong id="cartTotal">Rp 0</strong>
+      </div>
+      <button type="submit" form="checkoutForm" class="btn btn-primary btn-full" id="submitOrderBtn">
+        Kirim Pesanan
+      </button>
+    </div>
+  </aside>
+
+  <div class="modal-backdrop hidden" id="receiptModal" role="dialog" aria-modal="true" aria-labelledby="receiptTitle">
+    <div class="modal-card">
+      <div class="receipt-check" aria-hidden="true">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+          <path d="M20 6L9 17l-5-5"></path>
+        </svg>
+      </div>
+      <p class="eyebrow eyebrow-dark">PESANAN DITERIMA</p>
+      <h2 id="receiptTitle">Terima kasih atas pesanan Anda</h2>
+      <p class="receipt-id" id="receiptOrderId">ID: -</p>
+      <div class="receipt-details" id="receiptDetails"></div>
+      <button type="button" class="btn btn-primary btn-full" id="closeReceiptBtn">Selesai</button>
+    </div>
+  </div>
+
+  <button type="button" class="mobile-cart-bar hidden" id="mobileCartBar" aria-label="Buka keranjang pesanan">
+    <span class="mobile-cart-meta">
+      <strong id="mobileCartCount">0 item</strong>
+      <span id="mobileCartTotal">Rp 0</span>
+    </span>
+    <span class="mobile-cart-cta">Lihat Keranjang</span>
+  </button>
+
+  <div class="toast hidden" id="toast" role="status" aria-live="polite"></div>
+
+  <script src="js/app.js"></script>
+</body>
+</html>
