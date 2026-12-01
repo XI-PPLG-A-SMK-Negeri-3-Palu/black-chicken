@@ -16,8 +16,9 @@ const loginLimiter = createRateLimiter({
 });
 
 router.post('/login', loginLimiter, (req, res) => {
-  const username = String(req.body.username || '').trim();
-  const password = String(req.body.password || '');
+  const body = req.body && typeof req.body === 'object' ? req.body : {};
+  const username = String(body.username || '').trim();
+  const password = String(body.password || '');
 
   if (!username || !password) {
     return res.status(400).json({ message: 'Username dan password wajib diisi.' });

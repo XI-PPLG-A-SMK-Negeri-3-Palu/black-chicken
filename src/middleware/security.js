@@ -1,3 +1,5 @@
+const MAX_TRACKED_IPS = 5000;
+
 function securityHeaders(req, res, next) {
   res.setHeader(
     'Content-Security-Policy',
@@ -7,6 +9,16 @@ function securityHeaders(req, res, next) {
   res.setHeader('X-Frame-Options', 'DENY');
   res.setHeader('Referrer-Policy', 'strict-origin-when-cross-origin');
   res.setHeader('Permissions-Policy', 'camera=(), microphone=(), geolocation=()');
+
+  if (req.secure || req.headers['x-forwarded-proto'] === 'https') {
+    res.setHeader('Strict-Transport-Security', 'max-age=31536000; includeSubDomains');
+  }
+
+  return next();
+}
+
+function noStoreCache(req, res, next) {
+  res.setHeader('Cache-Control', 'no-store');
   return next();
 }
 
@@ -30,6 +42,10 @@ function createRateLimiter({ windowMs, max, message }) {
     let entry = hits.get(key);
 
     if (!entry || now >= entry.resetAt) {
+      if (hits.size >= MAX_TRACKED_IPS) {
+        const oldestKey = hits.keys().next().value;
+        if (oldestKey) hits.delete(oldestKey);
+      }
       entry = { count: 0, resetAt: now + windowMs };
       hits.set(key, entry);
     }
@@ -46,4 +62,4 @@ function createRateLimiter({ windowMs, max, message }) {
   };
 }
 
-module.exports = { securityHeaders, createRateLimiter };
+module.exports = { securityHeaders, noStoreCache, createRateLimiter };

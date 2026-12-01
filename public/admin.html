@@ -3,14 +3,14 @@
 <head>
   <meta charset="utf-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Admin Dapur — Black Chicken</title>
+  <title>Panel Admin — Black Chicken</title>
   <link rel="icon" type="image/svg+xml" href="images/logo.svg" />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,500;9..144,600&family=Parisienne&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet" />
   <link rel="stylesheet" href="css/style.css" />
 </head>
-<body class="admin-body">
+<body class="admin-body is-auth-view">
   <header class="site-header">
     <div class="container header-inner">
       <a href="index.html" class="brand">
@@ -21,30 +21,55 @@
         </span>
       </a>
       <div class="admin-header-actions">
-        <a href="index.html" class="nav-link">Kembali ke Menu</a>
-        <button type="button" class="btn btn-ghost btn-sm hidden" id="logoutBtn">Keluar</button>
+        <a href="index.html" class="nav-link">Kembali ke Beranda</a>
+        <button type="button" class="cart-trigger admin-logout-btn hidden" id="logoutBtn">Keluar</button>
       </div>
     </div>
   </header>
 
   <main class="admin-main">
     <section class="auth-section" id="authSection">
-      <div class="auth-card" data-reveal>
-        <p class="eyebrow eyebrow-dark">AKSES DAPUR</p>
-        <h1>Masuk Admin</h1>
-        <p class="auth-desc">Masukkan username dan password admin untuk mengakses daftar pesanan dapur.</p>
-        <form id="adminLoginForm" novalidate>
-          <div class="field">
-            <label for="adminUserInput">Username</label>
-            <input type="text" id="adminUserInput" placeholder="Masukkan username" autocomplete="username" required />
-          </div>
-          <div class="field">
-            <label for="adminPassInput">Password</label>
-            <input type="password" id="adminPassInput" placeholder="Masukkan password" autocomplete="current-password" required />
-          </div>
-          <p class="form-error hidden" id="authError" role="alert"></p>
-          <button type="submit" class="btn btn-primary btn-full" id="loginSubmitBtn">Buka Dashboard</button>
-        </form>
+      <div class="auth-media" aria-hidden="true">
+        <img src="images/hero.jpg" alt="" />
+        <div class="auth-media-caption">
+          <p>Dapur Black Chicken</p>
+          <span>Pantau pesanan masuk dan kelola promo dalam satu tempat.</span>
+        </div>
+      </div>
+
+      <div class="auth-pane">
+        <div class="auth-card" data-reveal>
+          <h1>Masuk Admin</h1>
+          <p class="auth-desc">Gunakan kredensial dapur untuk memantau pesanan masuk dan mengatur diskon menu.</p>
+          <form id="adminLoginForm" novalidate>
+            <div class="field">
+              <label for="adminUserInput">Username</label>
+              <input type="text" id="adminUserInput" placeholder="Masukkan username" autocomplete="username" required />
+              <p class="field-error hidden" id="adminUserError" role="alert"></p>
+            </div>
+            <div class="field">
+              <label for="adminPassInput">Password</label>
+              <div class="password-input-wrap">
+                <input type="password" id="adminPassInput" placeholder="Masukkan password" autocomplete="current-password" required />
+                <button type="button" class="password-toggle" id="togglePassBtn" aria-label="Tampilkan atau sembunyikan password" aria-pressed="false">
+                  <svg class="icon icon-eye" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                    <path d="M2 12s3.6-7 10-7 10 7 10 7-3.6 7-10 7-10-7-10-7z"></path>
+                    <circle cx="12" cy="12" r="3"></circle>
+                  </svg>
+                  <svg class="icon icon-eye-off hidden" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                    <path d="M17.94 17.94A10.94 10.94 0 0 1 12 19c-6.4 0-10-7-10-7a18.45 18.45 0 0 1 5.06-5.94"></path>
+                    <path d="M9.9 4.24A10.94 10.94 0 0 1 12 5c6.4 0 10 7 10 7a18.5 18.5 0 0 1-2.16 3.19"></path>
+                    <path d="M14.12 14.12a3 3 0 1 1-4.24-4.24"></path>
+                    <path d="M2 2l20 20"></path>
+                  </svg>
+                </button>
+              </div>
+              <p class="field-error hidden" id="adminPassError" role="alert"></p>
+            </div>
+            <p class="form-error hidden" id="authError" role="alert"></p>
+            <button type="submit" class="btn btn-primary btn-full" id="loginSubmitBtn">Buka Dashboard</button>
+          </form>
+        </div>
       </div>
     </section>
 
@@ -52,41 +77,79 @@
       <div class="container">
         <div class="dashboard-head" data-reveal>
           <div>
-            <p class="eyebrow eyebrow-dark">PANEL DAPUR</p>
-            <h1>Pesanan Masuk</h1>
+            <h1>Panel Admin</h1>
+            <p class="dashboard-sub" id="dashboardSubtitle">Kelola pesanan pesan antar dan promo menu aktif.</p>
           </div>
-          <button type="button" class="btn btn-outline" id="refreshOrdersBtn">Muat Ulang</button>
+          <div class="dashboard-head-actions">
+            <div class="admin-panel-tabs" id="adminPanelTabs" role="tablist">
+              <button type="button" class="filter-btn active" data-panel="orders" role="tab" aria-selected="true">Pesanan Masuk</button>
+              <button type="button" class="filter-btn" data-panel="discounts" role="tab" aria-selected="false">Atur Diskon Menu</button>
+            </div>
+            <button type="button" class="filter-btn refresh-btn" id="refreshOrdersBtn" aria-label="Muat ulang data" title="Muat ulang data">
+              <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <path d="M21 12a9 9 0 1 1-2.64-6.36"></path>
+                <path d="M21 3v6h-6"></path>
+              </svg>
+            </button>
+          </div>
         </div>
 
-        <div class="stats-grid" data-reveal data-delay="80">
-          <article class="stat-card">
-            <span class="stat-label">Total Pesanan</span>
-            <strong class="stat-value" id="statTotal">0</strong>
-          </article>
-          <article class="stat-card">
-            <span class="stat-label">Menunggu</span>
-            <strong class="stat-value" id="statPending">0</strong>
-          </article>
-          <article class="stat-card">
-            <span class="stat-label">Diproses</span>
-            <strong class="stat-value" id="statProcessing">0</strong>
-          </article>
-          <article class="stat-card">
-            <span class="stat-label">Selesai</span>
-            <strong class="stat-value" id="statCompleted">0</strong>
-          </article>
+        <div id="ordersPanel">
+          <div class="stats-grid" data-reveal data-delay="60">
+            <article class="stat-card">
+              <span class="stat-label">Total Pesanan</span>
+              <strong class="stat-value" id="statTotal">0</strong>
+            </article>
+            <article class="stat-card">
+              <span class="stat-label">Menunggu</span>
+              <strong class="stat-value" id="statPending">0</strong>
+            </article>
+            <article class="stat-card">
+              <span class="stat-label">Diproses</span>
+              <strong class="stat-value" id="statProcessing">0</strong>
+            </article>
+            <article class="stat-card">
+              <span class="stat-label">Selesai</span>
+              <strong class="stat-value" id="statCompleted">0</strong>
+            </article>
+          </div>
+
+          <div class="filter-group admin-filters" id="statusFilters" role="tablist" aria-label="Filter status pesanan">
+            <button type="button" class="filter-btn active" data-status="Semua" role="tab" aria-selected="true">Semua</button>
+            <button type="button" class="filter-btn" data-status="Menunggu" role="tab" aria-selected="false">Menunggu</button>
+            <button type="button" class="filter-btn" data-status="Diproses" role="tab" aria-selected="false">Diproses</button>
+            <button type="button" class="filter-btn" data-status="Selesai" role="tab" aria-selected="false">Selesai</button>
+          </div>
+
+          <p class="status-note hidden" id="adminNotice" role="status"></p>
+
+          <div class="orders-list" id="ordersList" aria-live="polite"></div>
         </div>
 
-        <div class="filter-group admin-filters" id="statusFilters" role="tablist" aria-label="Filter status pesanan">
-          <button type="button" class="filter-btn active" data-status="Semua" role="tab" aria-selected="true">Semua</button>
-          <button type="button" class="filter-btn" data-status="Menunggu" role="tab" aria-selected="false">Menunggu</button>
-          <button type="button" class="filter-btn" data-status="Diproses" role="tab" aria-selected="false">Diproses</button>
-          <button type="button" class="filter-btn" data-status="Selesai" role="tab" aria-selected="false">Selesai</button>
+        <div id="discountsPanel" class="hidden">
+          <div class="discount-toolbar">
+            <div class="admin-search-wrap">
+              <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <circle cx="11" cy="11" r="7"></circle>
+                <path d="M20 20l-3.5-3.5"></path>
+              </svg>
+              <input type="search" id="discountSearch" class="admin-search-input" placeholder="Cari nama menu..." aria-label="Cari nama menu" />
+            </div>
+
+            <div class="custom-select" id="discountCategoryWrap">
+              <button type="button" class="custom-select-trigger" id="discountCategoryBtn" aria-haspopup="listbox" aria-expanded="false">
+                <span id="discountCategoryLabel">Semua Kategori</span>
+                <svg class="icon chevron" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                  <path d="M6 9l6 6 6-6"></path>
+                </svg>
+              </button>
+              <div class="custom-select-menu" id="discountCategoryMenu" role="listbox" aria-label="Pilih kategori menu"></div>
+            </div>
+
+            <p class="discount-summary" id="discountSummary">0 menu</p>
+          </div>
+          <div class="discount-list" id="discountList" aria-live="polite"></div>
         </div>
-
-        <p class="status-note hidden" id="adminNotice" role="status"></p>
-
-        <div class="orders-list" id="ordersList" aria-live="polite"></div>
       </div>
     </section>
   </main>

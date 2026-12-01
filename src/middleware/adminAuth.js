@@ -1,6 +1,7 @@
 const crypto = require('crypto');
 
 const SESSION_TTL_MS = 4 * 60 * 60 * 1000;
+const MAX_ACTIVE_SESSIONS = 50;
 const sessions = new Map();
 
 const sessionCleanup = setInterval(() => {
@@ -30,6 +31,10 @@ function verifyAdminCredentials(username, password) {
 }
 
 function createAdminSession() {
+  if (sessions.size >= MAX_ACTIVE_SESSIONS) {
+    const oldestToken = sessions.keys().next().value;
+    if (oldestToken) sessions.delete(oldestToken);
+  }
   const token = crypto.randomBytes(32).toString('hex');
   sessions.set(token, Date.now() + SESSION_TTL_MS);
   return { token, expiresInMs: SESSION_TTL_MS };

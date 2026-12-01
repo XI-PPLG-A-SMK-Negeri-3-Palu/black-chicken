@@ -1,66 +1,470 @@
 [
   {
     "id": "bc-01",
-    "name": "Black Pepper Crispy Chicken",
-    "category": "Makanan",
-    "price": 32000,
-    "description": "Ayam krispi berbalut saus lada hitam khas dapur kami, disajikan bersama nasi hangat.",
+    "name": "Paket Solo Black Pepper",
+    "category": "Paket Combo",
+    "price": 42000,
+    "discount": 5000,
+    "description": "Black Pepper Crispy Chicken, nasi hangat, dan Iced Lemon Black Tea.",
     "image": "images/black-pepper.jpg"
   },
   {
     "id": "bc-02",
-    "name": "Charcoal Smoked Chicken",
-    "category": "Makanan",
-    "price": 38000,
-    "description": "Ayam panggang asap bumbu rempah gelap dengan daging lembut dan aroma panggangan khas.",
+    "name": "Paket Smoked Duo",
+    "category": "Paket Combo",
+    "price": 88000,
+    "discount": 10000,
+    "description": "2 Charcoal Smoked Chicken, 2 nasi hangat, dan 2 Iced Lemon Black Tea.",
     "image": "images/smoked-chicken.jpg"
   },
   {
     "id": "bc-03",
-    "name": "Black Chicken Burger",
-    "category": "Makanan",
-    "price": 35000,
-    "description": "Roti arang lembut berisi fillet ayam krispi tebal, keju leleh, selada segar, dan saus spesial.",
+    "name": "Paket Burger Combo",
+    "category": "Paket Combo",
+    "price": 52000,
+    "discount": 6000,
+    "description": "Black Chicken Burger, Black Pepper Fries, dan Cold Brew Coffee Milk.",
     "image": "images/black-burger.jpg"
   },
   {
     "id": "bc-04",
-    "name": "Spicy Honey Glaze Wings",
-    "category": "Makanan",
-    "price": 29000,
-    "description": "Enam potong sayap ayam renyah berlapis madu pedas manis dengan taburan wijen panggang.",
-    "image": "images/honey-wings.jpg"
+    "name": "Paket Rame Black Box",
+    "category": "Paket Combo",
+    "price": 135000,
+    "discount": 15000,
+    "description": "2 Black Pepper Chicken, 6 Honey Wings, 2 Fries, dan 3 minuman pilihan.",
+    "image": "images/hero.jpg"
   },
   {
     "id": "bc-05",
-    "name": "Crispy Chicken Rice Bowl",
-    "category": "Makanan",
-    "price": 27000,
-    "description": "Potongan ayam krispi di atas nasi pulen dengan telur setengah matang dan daun bawang segar.",
+    "name": "Paket Hemat Rice Bowl",
+    "category": "Paket Hemat",
+    "price": 35000,
+    "discount": 4000,
+    "description": "Crispy Chicken Rice Bowl lengkap dengan Iced Lemon Black Tea.",
     "image": "images/rice-bowl.jpg"
   },
   {
     "id": "bc-06",
-    "name": "Black Pepper Fries",
-    "category": "Makanan",
-    "price": 18000,
-    "description": "Kentang goreng tipis renyah bertabur lada hitam tumbuk dan garam laut, lengkap dengan saus cocol.",
-    "image": "images/pepper-fries.jpg"
+    "name": "Paket Hemat Wings & Fries",
+    "category": "Paket Hemat",
+    "price": 42000,
+    "discount": 4000,
+    "description": "4 Spicy Honey Wings, Black Pepper Fries, dan saus lada hitam.",
+    "image": "images/honey-wings.jpg"
   },
   {
     "id": "bc-07",
-    "name": "Iced Lemon Black Tea",
-    "category": "Minuman",
-    "price": 12000,
-    "description": "Teh hitam seduh dingin dengan perasan lemon segar untuk menyeimbangkan rasa gurih.",
-    "image": "images/lemon-tea.jpg"
+    "name": "Paket Hemat Drumstick",
+    "category": "Paket Hemat",
+    "price": 36000,
+    "discount": 3000,
+    "description": "Fire Pepper Drumstick, nasi putih pulen, dan teh hitam dingin.",
+    "image": "images/black-pepper.jpg"
   },
   {
     "id": "bc-08",
-    "name": "Cold Brew Coffee Milk",
-    "category": "Minuman",
+    "name": "Black Pepper Crispy Chicken",
+    "category": "Crispy Chicken",
+    "price": 32000,
+    "discount": 0,
+    "description": "Ayam krispi berbalut saus lada hitam khas dapur kami dengan nasi hangat.",
+    "image": "images/black-pepper.jpg"
+  },
+  {
+    "id": "bc-09",
+    "name": "Smoky Garlic Black Chicken",
+    "category": "Crispy Chicken",
+    "price": 34000,
+    "discount": 0,
+    "description": "Ayam goreng rempah hitam dengan minyak bawang putih panggang dan nasi.",
+    "image": "images/hero.jpg"
+  },
+  {
+    "id": "bc-10",
+    "name": "Fire Pepper Drumsticks",
+    "category": "Crispy Chicken",
+    "price": 31000,
+    "discount": 0,
+    "description": "Dua paha ayam krispi berbalut lada hitam pedas dan saus cocol spesial.",
+    "image": "images/black-pepper.jpg"
+  },
+  {
+    "id": "bc-11",
+    "name": "Double Crispy Black Breast",
+    "category": "Crispy Chicken",
+    "price": 39000,
+    "discount": 0,
+    "description": "Dua potong dada ayam krispi tanpa tulang dengan taburan rempah hitam.",
+    "image": "images/hero.jpg"
+  },
+  {
+    "id": "bc-12",
+    "name": "Charcoal Smoked Chicken",
+    "category": "Smoked Chicken",
+    "price": 38000,
+    "discount": 0,
+    "description": "Ayam panggang asap bumbu rempah gelap dengan daging lembut dan aromatik.",
+    "image": "images/smoked-chicken.jpg"
+  },
+  {
+    "id": "bc-13",
+    "name": "Smoked Honey Quarter",
+    "category": "Smoked Chicken",
+    "price": 41000,
+    "discount": 4000,
+    "description": "Seperempat ekor ayam asap oles madu murni dan jeruk nipis segar.",
+    "image": "images/smoked-chicken.jpg"
+  },
+  {
+    "id": "bc-14",
+    "name": "Smoked Herb Half Chicken",
+    "category": "Smoked Chicken",
+    "price": 68000,
+    "discount": 0,
+    "description": "Setengah ekor ayam asap rempah rosemary dan lada hitam untuk berbagi.",
+    "image": "images/smoked-chicken.jpg"
+  },
+  {
+    "id": "bc-15",
+    "name": "Whole Charcoal Chicken",
+    "category": "Smoked Chicken",
+    "price": 128000,
+    "discount": 12000,
+    "description": "Satu ekor utuh ayam panggang asap arang lengkap dengan dua saus pilihan.",
+    "image": "images/smoked-chicken.jpg"
+  },
+  {
+    "id": "bc-16",
+    "name": "Spicy Honey Glaze Wings",
+    "category": "Wings & Tenders",
+    "price": 29000,
+    "discount": 4000,
+    "description": "Enam potong sayap ayam renyah berlapis madu pedas manis dan wijen panggang.",
+    "image": "images/honey-wings.jpg"
+  },
+  {
+    "id": "bc-17",
+    "name": "Black Pepper Wings",
+    "category": "Wings & Tenders",
+    "price": 29000,
+    "discount": 0,
+    "description": "Enam potong sayap goreng garing dengan balutan saus lada hitam pekat.",
+    "image": "images/honey-wings.jpg"
+  },
+  {
+    "id": "bc-18",
+    "name": "Garlic Butter Wings",
+    "category": "Wings & Tenders",
+    "price": 30000,
+    "discount": 0,
+    "description": "Sayap ayam renyah berlapis mentega bawang putih panggang dan peterseli.",
+    "image": "images/honey-wings.jpg"
+  },
+  {
+    "id": "bc-19",
+    "name": "Crispy Black Tenders",
+    "category": "Wings & Tenders",
+    "price": 28000,
+    "discount": 0,
+    "description": "Empat potong dada ayam strip renyah dengan cocolan saus keju hangat.",
+    "image": "images/hero.jpg"
+  },
+  {
+    "id": "bc-20",
+    "name": "Black Chicken Burger",
+    "category": "Black Burger",
+    "price": 35000,
+    "discount": 4000,
+    "description": "Roti arang lembut berisi fillet ayam krispi tebal, keju leleh, dan selada segar.",
+    "image": "images/black-burger.jpg"
+  },
+  {
+    "id": "bc-21",
+    "name": "Double Black Cheese Burger",
+    "category": "Black Burger",
+    "price": 48000,
+    "discount": 0,
+    "description": "Dua lapis fillet ayam krispi, double cheddar leleh, dan saus lada hitam.",
+    "image": "images/black-burger.jpg"
+  },
+  {
+    "id": "bc-22",
+    "name": "Smoky BBQ Black Burger",
+    "category": "Black Burger",
+    "price": 39000,
+    "discount": 0,
+    "description": "Fillet ayam panggang asap dengan saus BBQ gelap dan bawang karamel.",
+    "image": "images/black-burger.jpg"
+  },
+  {
+    "id": "bc-23",
+    "name": "Spicy Jalapeno Black Burger",
+    "category": "Black Burger",
+    "price": 38000,
+    "discount": 0,
+    "description": "Ayam krispi pedas dengan irisan jalapeno segar dan saus krim lada.",
+    "image": "images/black-burger.jpg"
+  },
+  {
+    "id": "bc-24",
+    "name": "Crispy Chicken Rice Bowl",
+    "category": "Rice Bowl",
+    "price": 27000,
+    "discount": 0,
+    "description": "Potongan ayam krispi di atas nasi pulen dengan telur setengah matang.",
+    "image": "images/rice-bowl.jpg"
+  },
+  {
+    "id": "bc-25",
+    "name": "Smoked Chicken Sambal Bowl",
+    "category": "Rice Bowl",
+    "price": 31000,
+    "discount": 0,
+    "description": "Irisan ayam asap dengan nasi hangat, sambal matah segar, dan daun bawang.",
+    "image": "images/rice-bowl.jpg"
+  },
+  {
+    "id": "bc-26",
+    "name": "Black Pepper Egg Bowl",
+    "category": "Rice Bowl",
+    "price": 29000,
+    "discount": 0,
+    "description": "Nasi hangat dengan ayam lada hitam, telur orak-arik lembut, dan wijen.",
+    "image": "images/rice-bowl.jpg"
+  },
+  {
+    "id": "bc-27",
+    "name": "Teriyaki Black Bowl",
+    "category": "Rice Bowl",
+    "price": 30000,
+    "discount": 0,
+    "description": "Potongan ayam panggang saus teriyaki gelap di atas nasi putih hangat.",
+    "image": "images/rice-bowl.jpg"
+  },
+  {
+    "id": "bc-28",
+    "name": "Nasi Goreng Lada Hitam",
+    "category": "Nasi & Mie",
+    "price": 28000,
+    "discount": 0,
+    "description": "Nasi goreng aroma wok dengan suwiran ayam asap dan telur mata sapi.",
+    "image": "images/rice-bowl.jpg"
+  },
+  {
+    "id": "bc-29",
+    "name": "Mie Goreng Ayam Krispi",
+    "category": "Nasi & Mie",
+    "price": 29000,
+    "discount": 0,
+    "description": "Mie goreng bumbu rempah gurih dengan potongan ayam krispi di atasnya.",
+    "image": "images/black-pepper.jpg"
+  },
+  {
+    "id": "bc-30",
+    "name": "Nasi Mentega Bawang",
+    "category": "Nasi & Mie",
+    "price": 12000,
+    "discount": 0,
+    "description": "Nasi putih pulen dimasak dengan mentega dan bawang putih panggang.",
+    "image": "images/rice-bowl.jpg"
+  },
+  {
+    "id": "bc-31",
+    "name": "Black Pepper Fries",
+    "category": "Sides & Snacks",
     "price": 18000,
-    "description": "Kopi seduh dingin dipadukan susu segar dan sentuhan gula aren alami.",
+    "discount": 0,
+    "description": "Kentang goreng tipis renyah bertabur lada hitam tumbuk dan garam laut.",
+    "image": "images/pepper-fries.jpg"
+  },
+  {
+    "id": "bc-32",
+    "name": "Crispy Chicken Skin",
+    "category": "Sides & Snacks",
+    "price": 19000,
+    "discount": 0,
+    "description": "Kulit ayam goreng garing berbumbu rempah lada hitam gurih.",
+    "image": "images/honey-wings.jpg"
+  },
+  {
+    "id": "bc-33",
+    "name": "Loaded Cheese Fries",
+    "category": "Sides & Snacks",
+    "price": 24000,
+    "discount": 0,
+    "description": "Kentang goreng renyah disiram saus keju hangat dan remahan lada hitam.",
+    "image": "images/pepper-fries.jpg"
+  },
+  {
+    "id": "bc-34",
+    "name": "Popcorn Black Chicken",
+    "category": "Sides & Snacks",
+    "price": 22000,
+    "discount": 0,
+    "description": "Potongan ayam renyah sekali gigit dengan bumbu lada hitam kering.",
+    "image": "images/hero.jpg"
+  },
+  {
+    "id": "bc-35",
+    "name": "Saus Lada Hitam Extra",
+    "category": "Saus & Add-On",
+    "price": 6000,
+    "discount": 0,
+    "description": "Porsi tambahan saus lada hitam pekat racikan dapur Black Chicken.",
+    "image": "images/hero.jpg"
+  },
+  {
+    "id": "bc-36",
+    "name": "Saus Keju Hangat",
+    "category": "Saus & Add-On",
+    "price": 7000,
+    "discount": 0,
+    "description": "Saus cheddar lembut dan gurih untuk cocolan ayam atau kentang.",
+    "image": "images/pepper-fries.jpg"
+  },
+  {
+    "id": "bc-37",
+    "name": "Sambal Matah Dapur",
+    "category": "Saus & Add-On",
+    "price": 6000,
+    "discount": 0,
+    "description": "Irisan bawang merah, cabai rawit, dan serai segar dengan minyak kelapa.",
+    "image": "images/smoked-chicken.jpg"
+  },
+  {
+    "id": "bc-38",
+    "name": "Iced Lemon Black Tea",
+    "category": "Tea Series",
+    "price": 12000,
+    "discount": 0,
+    "description": "Teh hitam seduh dingin dengan perasan jeruk lemon segar.",
+    "image": "images/lemon-tea.jpg"
+  },
+  {
+    "id": "bc-39",
+    "name": "Iced Peach Black Tea",
+    "category": "Tea Series",
+    "price": 15000,
+    "discount": 0,
+    "description": "Teh hitam dingin beraroma buah persik segar dan ringan.",
+    "image": "images/lemon-tea.jpg"
+  },
+  {
+    "id": "bc-40",
+    "name": "Iced Lychee Black Tea",
+    "category": "Tea Series",
+    "price": 16000,
+    "discount": 0,
+    "description": "Teh hitam seduh dingin dengan buah leci manis dan es batu.",
+    "image": "images/lemon-tea.jpg"
+  },
+  {
+    "id": "bc-41",
+    "name": "Cold Brew Coffee Milk",
+    "category": "Coffee Series",
+    "price": 18000,
+    "discount": 3000,
+    "description": "Kopi seduh dingin dipadukan susu segar dan gula aren alami.",
     "image": "images/cold-brew.jpg"
+  },
+  {
+    "id": "bc-42",
+    "name": "Iced Black Americano",
+    "category": "Coffee Series",
+    "price": 15000,
+    "discount": 0,
+    "description": "Kopi hitam dingin tanpa gula dengan karakter rasa bersih dan ringan.",
+    "image": "images/cold-brew.jpg"
+  },
+  {
+    "id": "bc-43",
+    "name": "Aren Latte Dingin",
+    "category": "Coffee Series",
+    "price": 19000,
+    "discount": 0,
+    "description": "Espresso segar berpadu susu dingin lembut dan sirup gula aren.",
+    "image": "images/cold-brew.jpg"
+  },
+  {
+    "id": "bc-44",
+    "name": "Sparkling Honey Lime",
+    "category": "Sparkling & Soda",
+    "price": 16000,
+    "discount": 0,
+    "description": "Soda dingin dengan perasan jeruk nipis segar dan madu murni.",
+    "image": "images/lemon-tea.jpg"
+  },
+  {
+    "id": "bc-45",
+    "name": "Berry Black Soda",
+    "category": "Sparkling & Soda",
+    "price": 18000,
+    "discount": 0,
+    "description": "Minuman bersoda segar dengan sirup beri gelap dan daun mint.",
+    "image": "images/lemon-tea.jpg"
+  },
+  {
+    "id": "bc-46",
+    "name": "Ginger Lemon Fizz",
+    "category": "Sparkling & Soda",
+    "price": 17000,
+    "discount": 0,
+    "description": "Soda lemon dingin dengan sentuhan jahe segar yang menyegarkan.",
+    "image": "images/lemon-tea.jpg"
+  },
+  {
+    "id": "bc-47",
+    "name": "Choco Malt Iced",
+    "category": "Milk Series",
+    "price": 19000,
+    "discount": 0,
+    "description": "Minuman cokelat malt kental disajikan dingin dengan susu segar.",
+    "image": "images/cold-brew.jpg"
+  },
+  {
+    "id": "bc-48",
+    "name": "Matcha Milk Iced",
+    "category": "Milk Series",
+    "price": 21000,
+    "discount": 0,
+    "description": "Teh hijau matcha lembut berpadu susu dingin rendah gula.",
+    "image": "images/cold-brew.jpg"
+  },
+  {
+    "id": "bc-49",
+    "name": "Vanilla Cream Cold",
+    "category": "Milk Series",
+    "price": 18000,
+    "discount": 0,
+    "description": "Susu dingin rasa vanila lembut dengan busa krim tipis di atasnya.",
+    "image": "images/cold-brew.jpg"
+  },
+  {
+    "id": "bc-50",
+    "name": "Caramel Pudding",
+    "category": "Dessert",
+    "price": 15000,
+    "discount": 0,
+    "description": "Puding susu lembut dingin dengan siraman saus karamel tipis.",
+    "image": "images/cold-brew.jpg"
+  },
+  {
+    "id": "bc-51",
+    "name": "Choco Lava Cup",
+    "category": "Dessert",
+    "price": 19000,
+    "discount": 0,
+    "description": "Kue cokelat hangat dengan lelehan cokelat pekat di bagian tengah.",
+    "image": "images/black-burger.jpg"
+  },
+  {
+    "id": "bc-52",
+    "name": "Honey Toast Mini",
+    "category": "Dessert",
+    "price": 17000,
+    "discount": 0,
+    "description": "Roti panggang mentega renyah dengan siraman madu murni hangat.",
+    "image": "images/pepper-fries.jpg"
   }
 ]
