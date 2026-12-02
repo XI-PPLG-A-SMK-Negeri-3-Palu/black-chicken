@@ -49,6 +49,10 @@ app.use((err, req, res, next) => {
   return res.status(500).json({ message: 'Terjadi gangguan pada server.' });
 });
 
-app.listen(port, () => {
-  console.log('Black Chicken server berjalan di http://localhost:' + port);
-});
+if (require.main === module) {
+  app.listen(port, () => {
+    console.log('Black Chicken server berjalan di http://localhost:' + port);
+  });
+}
+
+module.exports = app;

@@ -2769,7 +2769,7 @@ body.has-floating-cart .toast {
   }
 
   .hero-notice {
-    align-items: flex-start;
+    align-items: center;
     padding: 10px 12px;
     border-radius: var(--radius-sm);
     background: rgba(255, 255, 255, 0.05);

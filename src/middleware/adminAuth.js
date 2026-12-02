@@ -1,25 +1,33 @@
 const crypto = require('crypto');
 
 const SESSION_TTL_MS = 4 * 60 * 60 * 1000;
-const MAX_ACTIVE_SESSIONS = 50;
-const sessions = new Map();
+const MAX_REVOKED_TOKENS = 200;
+const revokedTokens = new Map();
 
-const sessionCleanup = setInterval(() => {
+const revokeCleanup = setInterval(() => {
   const now = Date.now();
-  for (const [token, expiresAt] of sessions.entries()) {
+  for (const [jti, expiresAt] of revokedTokens.entries()) {
     if (now >= expiresAt) {
-      sessions.delete(token);
+      revokedTokens.delete(jti);
     }
   }
 }, 15 * 60 * 1000);
 
-sessionCleanup.unref();
+revokeCleanup.unref();
 
 function safeEqual(a, b) {
   const bufA = Buffer.from(String(a || ''));
   const bufB = Buffer.from(String(b || ''));
   if (bufA.length !== bufB.length) return false;
   return crypto.timingSafeEqual(bufA, bufB);
+}
+
+function getSigningSecret() {
+  return process.env.ADMIN_SESSION_SECRET || process.env.ADMIN_PASSWORD || process.env.ADMIN_KEY || '';
+}
+
+function signPayload(encodedPayload, secret) {
+  return crypto.createHmac('sha256', secret).update(encodedPayload).digest('base64url');
 }
 
 function verifyAdminCredentials(username, password) {
@@ -31,19 +39,46 @@ function verifyAdminCredentials(username, password) {
 }
 
 function createAdminSession() {
-  if (sessions.size >= MAX_ACTIVE_SESSIONS) {
-    const oldestToken = sessions.keys().next().value;
-    if (oldestToken) sessions.delete(oldestToken);
+  const secret = getSigningSecret();
+  const payload = {
+    jti: crypto.randomBytes(16).toString('hex'),
+    exp: Date.now() + SESSION_TTL_MS
+  };
+  const encoded = Buffer.from(JSON.stringify(payload)).toString('base64url');
+  const signature = signPayload(encoded, secret);
+  return { token: encoded + '.' + signature, expiresInMs: SESSION_TTL_MS };
+}
+
+function parseAndVerifyToken(token) {
+  const secret = getSigningSecret();
+  if (!secret || !token) return null;
+
+  const parts = String(token).split('.');
+  if (parts.length !== 2) return null;
+
+  const [encoded, signature] = parts;
+  const expectedSig = signPayload(encoded, secret);
+  if (!safeEqual(signature, expectedSig)) return null;
+
+  try {
+    const payload = JSON.parse(Buffer.from(encoded, 'base64url').toString('utf-8'));
+    if (!payload || typeof payload.exp !== 'number' || !payload.jti) return null;
+    if (Date.now() >= payload.exp) return null;
+    if (revokedTokens.has(payload.jti)) return null;
+    return payload;
+  } catch {
+    return null;
   }
-  const token = crypto.randomBytes(32).toString('hex');
-  sessions.set(token, Date.now() + SESSION_TTL_MS);
-  return { token, expiresInMs: SESSION_TTL_MS };
 }
 
 function revokeAdminSession(token) {
-  if (token) {
-    sessions.delete(token);
+  const payload = parseAndVerifyToken(token);
+  if (!payload) return;
+  if (revokedTokens.size >= MAX_REVOKED_TOKENS) {
+    const oldest = revokedTokens.keys().next().value;
+    if (oldest) revokedTokens.delete(oldest);
   }
+  revokedTokens.set(payload.jti, payload.exp);
 }
 
 function extractBearerToken(req) {
@@ -58,9 +93,8 @@ function adminAuth(req, res, next) {
     return res.status(401).json({ message: 'Sesi admin diperlukan.' });
   }
 
-  const expiresAt = sessions.get(token);
-  if (!expiresAt || Date.now() >= expiresAt) {
-    sessions.delete(token);
+  const payload = parseAndVerifyToken(token);
+  if (!payload) {
     return res.status(401).json({ message: 'Sesi admin tidak valid atau telah berakhir.' });
   }
 
