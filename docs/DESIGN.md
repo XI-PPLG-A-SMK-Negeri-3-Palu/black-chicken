@@ -68,7 +68,7 @@ Menggunakan tiga jenis huruf dari Google Fonts dengan pembagian peran yang tegas
 2. **Hero Full-Bleed Dinamis**:
    - Memenuhi tinggi layar (`100vh`) saat pertama dibuka, lalu menyusut halus hanya pada tingginya (`560px`) saat pengguna menggulir ke bawah.
    - Menampilkan foto hidangan dengan transisi kurva lengkung di kanan, rating gerai (`4.9`), informasi layanan *Pesan Antar*, pemberitahuan estimasi waktu, *Jam Buka*, *Waktu Persiapan*, dan *Estimasi Pengantaran*.
-3. **Navigasi Kategori & Katalog 52 Menu**:
+3. **Navigasi Kategori & Katalog 50 Menu**:
    - Bilah kategori *sticky* berisi **Menu Promo** + **15 kategori** lengkap dengan tombol geser (`<` `>`), indikator garis aktif yang meluncur halus (`.cat-ink-bar`), dan *scroll-spy* terkunci saat gulir terprogram agar tab tidak memantul.
    - Kartu menu tersusun dalam grid 4 kolom desktop dengan garis sorot emas `2px` saat *hover*, lencana *Hemat Rp ...*, harga coret, dan harga akhir tebal.
 4. **Floating Cart Bar & Aside Keranjang Pesanan**:

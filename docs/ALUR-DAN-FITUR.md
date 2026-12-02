@@ -17,7 +17,7 @@ Dokumen ini menjelaskan alur kerja nyata aplikasi, inventaris fitur lengkap, ars
 ## 2. Alur Penggunaan Nyata (*End-to-End Workflow*)
 
 ### A. Sisi Pelanggan (`public/index.html`)
-1. **Membuka Beranda**: Browser meminta katalog terbaru melalui `GET /api/menus`. Server mengirimkan seluruh 52 menu dari `menus.json`.
+1. **Membuka Beranda**: Browser meminta katalog terbaru melalui `GET /api/menus`. Server mengirimkan seluruh 50 menu dari `menus.json`.
 2. **Menjelajahi Menu & Promo**: Pelanggan melihat bagian **Menu Promo** (otomatis terisi dari menu yang memiliki `discount > 0`) atau berpindah cepat ke 15 kategori melalui bilah tab kategori *sticky* maupun *dropdown navbar*.
 3. **Mengisi Keranjang**: Pelanggan menekan tombol **Tambah** atau mengatur jumlah (`+` / `-`). Harga otomatis memakai harga setelah diskon, dan bilah melayang di bawah layar langsung memperbarui jumlah item dan subtotal.
 4. **Checkout di Aside Keranjang**:
@@ -51,7 +51,7 @@ Dokumen ini menjelaskan alur kerja nyata aplikasi, inventaris fitur lengkap, ars
 | Method | Endpoint | Akses | Fungsi |
 | :--- | :--- | :--- | :--- |
 | `GET` | `/api/health` | Publik | Pengecekan status kesehatan server (`{ status: "ok" }`) |
-| `GET` | `/api/menus` | Publik | Mengambil daftar 52 menu beserta nominal diskon aktif |
+| `GET` | `/api/menus` | Publik | Mengambil daftar 50 menu beserta nominal diskon aktif |
 | `POST` | `/api/orders` | Publik *(rate-limited)* | Membuat pesanan pesan antar baru dengan perhitungan harga di server |
 | `POST` | `/api/admin/login` | Publik *(anti brute-force)* | Verifikasi kredensial admin & penerbitan *Bearer token* |
 | `POST` | `/api/admin/logout` | Admin (`Bearer`) | Mencabut sesi admin aktif |

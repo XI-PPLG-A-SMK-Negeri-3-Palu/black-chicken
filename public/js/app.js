@@ -433,7 +433,7 @@ function renderCart() {
     .map(
       (item) => `<div class="cart-item" data-id="${escapeHtml(item.id)}">
         <div class="cart-item-main">
-          <img src="${escapeHtml(item.image || 'images/hero.jpg')}" alt="${escapeHtml(item.name)}" class="cart-item-thumb" />
+          <img src="${escapeHtml(item.image || 'images/hero.webp')}" alt="${escapeHtml(item.name)}" class="cart-item-thumb" />
           <div class="cart-item-info">
             <h4>${escapeHtml(item.name)}</h4>
             <p>${formatRupiah(item.price)} &times; ${item.qty}</p>

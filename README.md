@@ -3,7 +3,7 @@
 Aplikasi web pemesanan makanan pesan antar (*online food delivery*) untuk proyek kelompok **XI PPLG A — SMK Negeri 3 Palu**, dibangun dengan arsitektur ringan tanpa *framework* tambahan yang rumit agar mudah dipelajari dan dipresentasikan.
 
 ## Fitur Utama
-- **Katalog Pelanggan (`index.html`)**: 52 menu lintas 15 kategori + seksi otomatis **Menu Promo**, *hero* dinamis, bilah tab kategori *sticky*, dan bilah keranjang melayang.
+- **Katalog Pelanggan (`index.html`)**: 50 menu lintas 15 kategori + seksi otomatis **Menu Promo**, *hero* dinamis, bilah tab kategori *sticky*, dan bilah keranjang melayang.
 - **Checkout Pesan Antar**: Laci keranjang (*aside drawer*) dengan pilihan pengiriman (*Tercepat*, *Standar*, *Hemat*), opsi alat makan, 4 metode pembayaran simulasi, validasi *inline*, dan struk nomor pesanan (`BC-xxxx`).
 - **Panel Admin / Dapur (`admin.html`)**: Login *split-screen* berproteksi *Bearer token*, manajemen status pesanan (`Menunggu` → `Diproses` → `Selesai`), hapus pesanan 2-klik, serta pengaturan nominal diskon menu secara *real-time*.
 - **Keamanan & Keandalan**: Perhitungan harga/ongkir di server, *rate limiter* anti-spam & anti-brute-force, *security headers* (CSP, anti-clickjacking, `no-store` API), penulisan JSON atomik, dan halaman `404` khusus.
@@ -83,7 +83,7 @@ Pastikan **Node.js v20+** sudah terpasang.
 | Method | Endpoint | Akses | Deskripsi |
 | :--- | :--- | :--- | :--- |
 | `GET` | `/api/health` | Publik | Cek status kesehatan server |
-| `GET` | `/api/menus` | Publik | Mengambil daftar 52 menu & diskon aktif |
+| `GET` | `/api/menus` | Publik | Mengambil daftar 50 menu & diskon aktif |
 | `POST` | `/api/orders` | Publik *(rate-limited)* | Mengirim pesanan baru |
 | `POST` | `/api/admin/login` | Publik *(anti brute-force)* | Login admin (`username`, `password`) → *Bearer token* |
 | `POST` | `/api/admin/logout` | Admin (`Bearer token`) | Mengakhiri sesi admin aktif |
