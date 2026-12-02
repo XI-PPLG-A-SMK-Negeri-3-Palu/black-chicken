@@ -1522,6 +1522,13 @@ a {
   transition: border-color 0.18s ease, background 0.18s ease;
 }
 
+.field textarea {
+  resize: vertical;
+  min-height: 76px;
+  max-height: 180px;
+  overflow-y: auto;
+}
+
 .field input:focus,
 .field textarea:focus {
   outline: none;
@@ -3080,8 +3087,8 @@ body.has-floating-cart .toast {
     font-size: 12.5px;
   }
 
-  body.has-floating-cart {
-    padding-bottom: 84px;
+  body.has-floating-cart .site-footer {
+    padding-bottom: 76px;
   }
 
   .toast {
