@@ -9,7 +9,7 @@ Dokumen ini menjelaskan alur kerja nyata aplikasi, inventaris fitur lengkap, ars
 - **Nama Aplikasi**: Black Chicken — Online Food Delivery Web
 - **Institusi**: XI PPLG A — SMK Negeri 3 Palu
 - **Organisasi GitHub**: `https://github.com/XI-PPLG-A-SMK-Negeri-3-Palu`
-- **Instagram Kelas**: `https://www.instagram.com/xirpla_25/`
+- **Instagram Kelas**: `https://www.instagram.com/xi_pplga?jplx=ZDcwMmJ5bHJ3cmZt`
 - **Arsitektur**: Monolit ringan berbasis **HTML5, CSS3, Vanilla JavaScript** di sisi klien dan **Node.js + Express 5** di sisi server dengan penyimpanan JSON lokal (`src/data/menus.json` & `src/data/orders.json`).
 
 ---
