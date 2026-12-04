@@ -6,7 +6,7 @@
     "price": 38000,
     "discount": 5000,
     "description": "Black Pepper Crispy Chicken, nasi hangat, dan Iced Lemon Black Tea.",
-    "image": "images/black-pepper.webp"
+    "image": "images/paket-solo.webp"
   },
   {
     "id": "bc-02",
@@ -249,7 +249,7 @@
     "price": 9000,
     "discount": 0,
     "description": "Nasi putih pulen dimasak dengan mentega dan bawang putih panggang.",
-    "image": "images/rice-bowl.webp"
+    "image": "images/garlic-butter-rice.webp"
   },
   {
     "id": "bc-29",
@@ -294,7 +294,7 @@
     "price": 5000,
     "discount": 0,
     "description": "Porsi tambahan saus lada hitam pekat racikan dapur Black Chicken.",
-    "image": "images/hero.webp"
+    "image": "images/black-pepper-sauce.webp"
   },
   {
     "id": "bc-34",
@@ -303,7 +303,7 @@
     "price": 6000,
     "discount": 0,
     "description": "Saus cheddar lembut dan gurih untuk cocolan ayam atau kentang.",
-    "image": "images/loaded-cheese-fries.webp"
+    "image": "images/cheese-sauce.webp"
   },
   {
     "id": "bc-35",
@@ -330,7 +330,7 @@
     "price": 13000,
     "discount": 0,
     "description": "Teh hitam dingin beraroma buah persik segar dan ringan.",
-    "image": "images/lemon-tea.webp"
+    "image": "images/peach-tea.webp"
   },
   {
     "id": "bc-38",
@@ -339,7 +339,7 @@
     "price": 14000,
     "discount": 0,
     "description": "Teh hitam seduh dingin dengan buah leci manis dan es batu.",
-    "image": "images/lemon-tea.webp"
+    "image": "images/lychee-tea.webp"
   },
   {
     "id": "bc-39",
@@ -366,7 +366,7 @@
     "price": 18000,
     "discount": 0,
     "description": "Espresso segar berpadu susu dingin lembut dan sirup gula aren.",
-    "image": "images/cold-brew.webp"
+    "image": "images/aren-latte.webp"
   },
   {
     "id": "bc-42",
@@ -375,7 +375,7 @@
     "price": 14000,
     "discount": 0,
     "description": "Soda dingin dengan perasan jeruk nipis segar dan madu murni.",
-    "image": "images/lemon-tea.webp"
+    "image": "images/sparkling-lime.webp"
   },
   {
     "id": "bc-43",
@@ -393,7 +393,7 @@
     "price": 15000,
     "discount": 0,
     "description": "Soda lemon dingin dengan sentuhan jahe segar yang menyegarkan.",
-    "image": "images/lemon-tea.webp"
+    "image": "images/ginger-fizz.webp"
   },
   {
     "id": "bc-45",
@@ -420,7 +420,7 @@
     "price": 16000,
     "discount": 0,
     "description": "Susu dingin rasa vanila lembut dengan busa krim tipis di atasnya.",
-    "image": "images/cold-brew.webp"
+    "image": "images/vanilla-cream.webp"
   },
   {
     "id": "bc-48",
@@ -429,7 +429,7 @@
     "price": 13000,
     "discount": 0,
     "description": "Puding susu lembut dingin dengan siraman saus karamel tipis.",
-    "image": "images/cold-brew.webp"
+    "image": "images/caramel-pudding.webp"
   },
   {
     "id": "bc-49",
@@ -438,7 +438,7 @@
     "price": 18000,
     "discount": 0,
     "description": "Kue cokelat hangat dengan lelehan cokelat pekat di bagian tengah.",
-    "image": "images/choco-malt.webp"
+    "image": "images/choco-lava.webp"
   },
   {
     "id": "bc-50",
@@ -447,6 +447,6 @@
     "price": 15000,
     "discount": 0,
     "description": "Roti panggang mentega renyah dengan siraman madu murni hangat.",
-    "image": "images/pepper-fries.webp"
+    "image": "images/honey-toast.webp"
   }
 ]
