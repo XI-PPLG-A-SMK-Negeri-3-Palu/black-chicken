@@ -114,7 +114,7 @@
     "price": 64000,
     "discount": 0,
     "description": "Setengah ekor ayam asap rempah rosemary dan lada hitam untuk berbagi.",
-    "image": "images/smoked-chicken.webp"
+    "image": "images/smoked-herb-half.webp"
   },
   {
     "id": "bc-14",
@@ -141,7 +141,7 @@
     "price": 28000,
     "discount": 0,
     "description": "Enam potong sayap goreng garing dengan balutan saus lada hitam pekat.",
-    "image": "images/honey-wings.webp"
+    "image": "images/black-pepper-wings.webp"
   },
   {
     "id": "bc-17",
@@ -150,7 +150,7 @@
     "price": 29000,
     "discount": 0,
     "description": "Sayap ayam renyah berlapis mentega bawang putih panggang dan peterseli.",
-    "image": "images/honey-wings.webp"
+    "image": "images/garlic-butter-wings.webp"
   },
   {
     "id": "bc-18",
@@ -186,7 +186,7 @@
     "price": 35000,
     "discount": 0,
     "description": "Fillet ayam panggang asap dengan saus BBQ gelap dan bawang karamel.",
-    "image": "images/black-burger.webp"
+    "image": "images/smoky-bbq-burger.webp"
   },
   {
     "id": "bc-22",
@@ -204,7 +204,7 @@
     "price": 28000,
     "discount": 0,
     "description": "Irisan ayam asap dengan nasi hangat, sambal matah segar, dan daun bawang.",
-    "image": "images/nasi-goreng.webp"
+    "image": "images/smoked-sambal-bowl.webp"
   },
   {
     "id": "bc-24",
@@ -213,7 +213,7 @@
     "price": 26000,
     "discount": 0,
     "description": "Nasi hangat dengan ayam lada hitam, telur orak-arik lembut, dan wijen.",
-    "image": "images/rice-bowl.webp"
+    "image": "images/black-pepper-egg-bowl.webp"
   },
   {
     "id": "bc-25",
@@ -222,7 +222,7 @@
     "price": 27000,
     "discount": 0,
     "description": "Potongan ayam panggang saus teriyaki gelap di atas nasi putih hangat.",
-    "image": "images/black-pepper.webp"
+    "image": "images/teriyaki-black-bowl.webp"
   },
   {
     "id": "bc-26",
