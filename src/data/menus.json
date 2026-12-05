@@ -15,7 +15,7 @@
     "price": 84000,
     "discount": 10000,
     "description": "2 Charcoal Smoked Chicken, 2 nasi hangat, dan 2 Iced Lemon Black Tea.",
-    "image": "images/smoked-chicken.webp"
+    "image": "images/paket-smoked-duo.webp"
   },
   {
     "id": "bc-03",
@@ -24,7 +24,7 @@
     "price": 58000,
     "discount": 9000,
     "description": "Black Chicken Burger, Black Pepper Fries, dan Cold Brew Coffee Milk.",
-    "image": "images/black-burger.webp"
+    "image": "images/paket-burger-combo.webp"
   },
   {
     "id": "bc-04",
@@ -33,7 +33,7 @@
     "price": 135000,
     "discount": 16000,
     "description": "2 Black Pepper Chicken, 6 Honey Wings, 2 Fries, dan 3 minuman pilihan.",
-    "image": "images/hero.webp"
+    "image": "images/paket-rame-box.webp"
   },
   {
     "id": "bc-05",
@@ -42,7 +42,7 @@
     "price": 32000,
     "discount": 4000,
     "description": "Crispy Chicken Rice Bowl lengkap dengan Iced Lemon Black Tea.",
-    "image": "images/rice-bowl.webp"
+    "image": "images/paket-hemat-bowl.webp"
   },
   {
     "id": "bc-06",
@@ -51,7 +51,7 @@
     "price": 36000,
     "discount": 5000,
     "description": "4 Spicy Honey Wings, Black Pepper Fries, dan saus lada hitam.",
-    "image": "images/honey-wings.webp"
+    "image": "images/paket-hemat-wings.webp"
   },
   {
     "id": "bc-07",
@@ -60,7 +60,7 @@
     "price": 34000,
     "discount": 5000,
     "description": "Fire Pepper Drumstick, nasi putih pulen, dan teh hitam dingin.",
-    "image": "images/popcorn-chicken.webp"
+    "image": "images/paket-hemat-drumstick.webp"
   },
   {
     "id": "bc-08",
@@ -78,7 +78,7 @@
     "price": 31000,
     "discount": 0,
     "description": "Ayam goreng rempah hitam dengan minyak bawang putih panggang dan nasi.",
-    "image": "images/hero.webp"
+    "image": "images/smoky-garlic-chicken.webp"
   },
   {
     "id": "bc-10",
@@ -87,7 +87,7 @@
     "price": 28000,
     "discount": 0,
     "description": "Dua paha ayam krispi berbalut lada hitam pedas dan saus cocol spesial.",
-    "image": "images/chicken-tenders.webp"
+    "image": "images/fire-drumsticks.webp"
   },
   {
     "id": "bc-11",
@@ -105,7 +105,7 @@
     "price": 38000,
     "discount": 4000,
     "description": "Seperempat ekor ayam asap oles madu murni dan jeruk nipis segar.",
-    "image": "images/smoked-chicken.webp"
+    "image": "images/smoked-honey-quarter.webp"
   },
   {
     "id": "bc-13",
@@ -114,7 +114,7 @@
     "price": 64000,
     "discount": 0,
     "description": "Setengah ekor ayam asap rempah rosemary dan lada hitam untuk berbagi.",
-    "image": "images/hero.webp"
+    "image": "images/smoked-chicken.webp"
   },
   {
     "id": "bc-14",
@@ -123,7 +123,7 @@
     "price": 118000,
     "discount": 13000,
     "description": "Satu ekor utuh ayam panggang asap arang lengkap dengan dua saus pilihan.",
-    "image": "images/smoked-chicken.webp"
+    "image": "images/whole-charcoal-chicken.webp"
   },
   {
     "id": "bc-15",
@@ -177,7 +177,7 @@
     "price": 44000,
     "discount": 0,
     "description": "Dua lapis fillet ayam krispi, double cheddar leleh, dan saus lada hitam.",
-    "image": "images/black-burger.webp"
+    "image": "images/double-black-burger.webp"
   },
   {
     "id": "bc-21",
